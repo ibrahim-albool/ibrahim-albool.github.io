@@ -400,5 +400,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const io=new Interse
  let last=0,clock=0,prev=0,play=true;const b=document.getElementById('motion');if(b){b.hidden=false;b.onclick=()=>{play=!play;b.textContent=play?'Pause the figures':'Play the figures';b.setAttribute('aria-pressed',String(!play))}}
  const loop=n=>{requestAnimationFrame(loop);const d=min(.1,(n-prev)/1000);prev=n;if(window.held||!play)return;clock+=d;if(n-last<30)return;last=n;FIG.forEach(q=>{if(q.on)q.show(clock%q.f.per)})};requestAnimationFrame(loop)}
 }</script>
+<script>/* when this page is shown inside another site, open outside links in a new tab */
+if(window.top!==window.self)document.querySelectorAll('a[href^="http"]').forEach(a=>{a.target='_blank';a.rel='noopener'});</script>
 </body>
 </html>
