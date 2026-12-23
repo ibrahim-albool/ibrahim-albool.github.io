@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cassie walking robot | Ibrahim Albool</title>
+<meta name="description" content="Walking and push recovery for the two-legged robot Cassie in simulation, using reinforcement learning, hybrid zero dynamics and sliding mode control.">
+<link rel="canonical" href="https://ibrahim-albool.github.io/cassie/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%238a1c2c'/%3E%3Cpath d='M6 22C11 22 11 8 16 8s5 14 10 14' fill='none' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta property="og:title" content="Robust walking for the Cassie robot">
+<meta property="og:description" content="Walking and push recovery for the two-legged robot Cassie in simulation, using reinforcement learning, hybrid zero dynamics and sliding mode control.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ibrahim-albool.github.io/cassie/">
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;overflow-wrap:break-word}
+h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+svg{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+cite{font-style:normal}
+.skip{position:absolute;left:-999px;top:0;background:#fff;color:#000;padding:12px;z-index:9}
+.skip:focus{left:8px;top:8px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+:root{--ox:#8a1c2c;--focus:#8a1c2c}
+body{background:#fff;color:#111;font:18px/1.55 "STIX Two Text","STIX Two","Times New Roman",Times,serif;font-kerning:normal;text-rendering:optimizeLegibility}
+.page{max-width:1280px;margin:0 auto}
+.side{position:fixed;top:0;bottom:0;width:296px;padding:48px 32px 24px 40px;overflow-y:auto;border-right:1px solid #111}
+.side .name{font-size:34px;line-height:1.12;font-weight:600;letter-spacing:-.005em}
+.side .name a{text-decoration:none;display:inline-block;min-height:44px}
+.role{margin-top:14px;font-size:17px;line-height:1.45}
+.side nav{margin-top:22px;border-top:1px solid #bbb;padding-top:8px}
+.side .links{margin-top:8px;border-top:1px solid #bbb;padding-top:8px}
+.side li a,.more{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+.side nav a{text-decoration:none}.side nav a:hover{text-decoration:underline}
+a{color:var(--ox)}
+.side .name a,.side nav a{color:#111}
+.side .links{display:flex;flex-direction:column;align-items:flex-start}
+main{margin-left:296px;padding:48px 48px 0 56px}
+h1{font-size:clamp(30px,3.1vw,38px);line-height:1.2;font-weight:500;max-width:22em;letter-spacing:-.005em;text-wrap:balance}
+.support{margin-top:14px;max-width:62ch}
+.tall{margin:32px 0 8px;max-width:880px}
+.tall svg{width:100%;height:auto}
+.tall .fn{display:none}
+svg text{font-family:"STIX Two Text","Times New Roman",serif;fill:#111}
+figcaption{font-size:15px;line-height:1.45;color:#333}
+.sub+.sub{margin-top:36px}
+.sub p{margin-top:10px;font-size:16px;line-height:1.4;text-align:center;text-wrap:balance}
+.tall figcaption{margin-top:24px;max-width:70ch}
+section{margin-top:56px;scroll-margin-top:24px}
+h2{font-size:26px;font-weight:600;line-height:1.25;border-bottom:1px solid #111;padding-bottom:6px;margin-bottom:20px}
+h3{font-size:19px;font-weight:700;line-height:1.35;margin-bottom:4px}
+.entry{display:grid;grid-template-columns:minmax(0,1fr) 252px;gap:16px 36px;margin-bottom:28px}
+.entry p+p,.entry p{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.entry p+p{text-indent:1.5em}
+.entry p:has(.more){text-indent:0;text-align:left}
+.paper{margin-bottom:64px}
+.paper>p{max-width:70ch}.paper>p+p{margin-top:.4em}.lk{margin-top:0}
+.paper figure{margin-top:14px}
+.lk{display:flex;flex-wrap:wrap;column-gap:24px}
+.facts{margin:14px 0 4px;max-width:860px;border-top:1px solid #ccc}
+.facts div{display:grid;grid-template-columns:150px minmax(0,1fr);column-gap:24px;padding:9px 0;border-bottom:1px solid #ccc}
+.facts dt{font-weight:600}.facts dd{margin:0;max-width:66ch}
+.bench{border-collapse:collapse;width:100%;margin:16px 0 14px;font-size:17px;line-height:1.4;border-top:1.5px solid #111;border-bottom:1.5px solid #111}
+.bench th{text-align:left;font-weight:600;border-bottom:1px solid #111;padding:7px 16px 7px 0}
+.bench td{padding:7px 16px 7px 0;vertical-align:top}.bench tr>*:last-child{padding-right:0}
+.bench .c2{white-space:nowrap}
+.res{margin-top:.5em}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}
+.duo .sub+.sub{margin-top:0}
+.an{width:100%;height:auto;aspect-ratio:420/300}.bots .an{aspect-ratio:420/280}
+.paper figcaption{margin-top:14px;color:#555}
+.bots{row-gap:44px}.bots h3{margin-top:12px}
+#motion{font:inherit;font-size:16px;color:var(--ox);background:none;border:0;border-bottom:1px solid;padding:0;margin:0 0 24px;min-height:44px;cursor:pointer}
+.margin svg{width:100%;height:auto;max-width:320px}
+.margin svg text{font-size:17px}.margin svg text.num{font-size:24px}
+.margin figcaption{margin-top:6px}
+.pubs li,.jobs li{max-width:70ch}
+.entry.bot p{text-indent:0}
+.bot .margin svg{max-width:200px}
+.pubs li{margin-bottom:12px;padding-left:2em;text-indent:-2em}
+.ttl a{padding:13px 0}
+.ttl cite{font-style:italic}.ttl a{font-style:italic}
+.jobs li{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;margin-bottom:14px}
+.jobs h3{margin:0;grid-column:1}.jobs .role{grid-column:1;margin:0;font-size:18px;font-style:italic}
+.jobs .yr{grid-column:2;grid-row:1;font-variant-numeric:tabular-nums}
+footer{margin-top:56px;border-top:1px solid #111;padding:20px 0 48px}
+footer h2{border:0;margin:0}
+footer ul{display:flex;flex-wrap:wrap;column-gap:24px}
+footer a{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+@media (max-width:1179px){
+ .entry{grid-template-columns:minmax(0,1fr)}
+ .tall .fw{display:none}.tall .fn{display:block;max-width:500px;margin:0 auto}
+}
+@media (max-width:860px){
+ .side{position:static;width:auto;border:0;padding:16px 20px 0;overflow:visible}
+ .side .name{font-size:28px}
+ .role{margin-top:4px;font-size:16px}
+ .side nav{margin-top:8px;padding-top:0;border-top:1px solid #111;border-bottom:1px solid #111}
+ .side nav ul{display:flex;flex-wrap:wrap;justify-content:space-between;column-gap:4px;font-size:16px}
+ .side .links{flex-direction:row;flex-wrap:wrap;column-gap:4px;justify-content:space-between;font-size:16px;border:0;padding:0;margin-top:4px}
+ main{margin:0;padding:12px 20px 0}
+ h1{font-size:28px}
+ .entry p+p,.entry p{text-align:left}
+ .duo{grid-template-columns:minmax(0,1fr)}
+ .facts div{grid-template-columns:minmax(0,1fr);row-gap:2px}
+ .bench,.bench tbody{display:block}.bench thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .bench tr{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;padding:9px 0;border-bottom:1px solid #ccc}.bench tr:last-child{border:0}
+ .bench td{padding:0}.bench .c0{font-weight:600;order:1}.bench .c2{order:2;color:var(--ox);font-weight:600}.bench .c1{order:3;grid-column:1/-1;color:#444}.bench .c3{order:4;grid-column:1/-1}
+ .an{width:calc(100% + 24px);max-width:none;margin-left:-12px}
+}
+
+
+video,img{display:block;width:100%;height:auto}
+main p{max-width:68ch}main p+p{margin-top:.7em}
+.top{display:flex;flex-wrap:wrap;column-gap:28px;margin-top:10px}
+.clips{display:grid;gap:20px;margin:28px 0 0;max-width:880px}
+.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.clips figcaption,.wide figcaption{margin-top:8px}
+.wide{margin:24px 0 0;max-width:880px}
+.wide.plot{max-width:760px}
+.scroll{overflow-x:auto}.scroll svg{width:100%;min-width:720px;height:auto}
+h3{margin-top:32px}h2+h3{margin-top:0}
+.steps{list-style:none;margin-top:24px;max-width:860px;border-top:1px solid #ccc}
+.steps li{display:grid;grid-template-columns:200px minmax(0,1fr);column-gap:24px;padding:10px 0;border-bottom:1px solid #ccc}
+.steps b{font-weight:600}
+.cred li{max-width:68ch;margin-top:14px}
+#motion{margin:12px 0 0}
+@media (max-width:860px){.top{display:none}.c3{grid-template-columns:minmax(0,1fr);max-width:420px}.c2{grid-template-columns:minmax(0,1fr)}.steps li{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="page">
+<header class="side">
+<p class="name"><a href="../">Ibrahim Albool</a></p>
+<p class="role">Cassie bipedal robot. A project in simulation, supervised by Dr. Fares Abu-Dakka.</p>
+<nav aria-label="Sections"><ul><li><a href="#results">Results</a></li><li><a href="#how">How it works</a></li><li><a href="#credits">Credits</a></li></ul></nav>
+<ul class="links"><li><a href="https://github.com/ibrahim-albool/cassie-mujoco-HZD">Code on GitHub</a></li><li><a href="https://www.youtube.com/watch?v=jpBJWOF3kiI">Full video</a></li><li><a href="../">All my work</a></li></ul>
+</header>
+<main id="main">
+<h1>Robust walking for the Cassie robot</h1>
+<p class="support">Cassie is a two-legged robot. This controller makes it walk at a commanded speed and recover from pushes, in simulation. It combines a small neural network trained with reinforcement learning, hybrid zero dynamics and sliding mode control.</p>
+<p class="top"><a class="more" href="https://github.com/ibrahim-albool/cassie-mujoco-HZD">Code on GitHub</a><a class="more" href="https://www.youtube.com/watch?v=jpBJWOF3kiI">Watch the full video</a></p>
+<div class="clips c3"><figure><video src="walk_back_03.mp4" poster="walk_back_03.jpg" width="264" height="216" autoplay loop muted playsinline preload="auto" aria-label="Cassie walks backward at 0.3 meters per second"></video><figcaption>Backward at 0.3 m/s</figcaption></figure><figure><video src="walk_fwd_03.mp4" poster="walk_fwd_03.jpg" width="264" height="216" autoplay loop muted playsinline preload="auto" aria-label="Cassie walks forward at 0.3 meters per second"></video><figcaption>Forward at 0.3 m/s</figcaption></figure><figure><video src="walk_fwd_08.mp4" poster="walk_fwd_08.jpg" width="264" height="216" autoplay loop muted playsinline preload="auto" aria-label="Cassie walks forward at 0.8 meters per second"></video><figcaption>Forward at 0.8 m/s</figcaption></figure></div>
+<button id="motion" type="button" aria-pressed="false">Pause the clips</button>
+<section id="results"><h2>Results</h2>
+<h3>Speed tracking</h3>
+<p>One policy follows speed commands from 0.3 m/s backward to 0.8 m/s forward in a single 47-second run.</p>
+<div class="wide plot"><figure><img src="plot_speed.png" width="1280" height="717" alt="Commanded and measured forward speed over 47 seconds"><figcaption>Blue is the commanded speed. Orange is the measured speed.</figcaption></figure></div>
+<h3>Push recovery</h3>
+<p>A force of 40 N hits the torso for 150 ms. It was tested in four cases. The robot is pushed backward while stepping in place and while walking at 0.8 m/s. It is pushed forward while stepping in place and while walking at 0.5 m/s. It stays up every time and settles back to its speed within about five seconds.</p>
+<div class="clips c2"><figure><video src="push_backward.mp4" poster="push_backward.jpg" width="390" height="232" autoplay loop muted playsinline preload="auto" aria-label="Cassie is pushed backward while walking and recovers"></video><figcaption>Walking at 0.8 m/s, pushed backward</figcaption></figure><figure><video src="push_forward.mp4" poster="push_forward.jpg" width="390" height="232" autoplay loop muted playsinline preload="auto" aria-label="Cassie is pushed forward while walking and recovers"></video><figcaption>Walking at 0.5 m/s, pushed forward</figcaption></figure></div>
+<div class="clips c2"><figure><img src="plot_push_backward.png" width="1280" height="723" alt="Forward speed before and after a backward push"><figcaption>Speed after a backward push at 12.4 s</figcaption></figure><figure><img src="plot_push_forward.png" width="1280" height="733" alt="Forward speed before and after a forward push"><figcaption>Speed after a forward push at 12.4 s</figcaption></figure></div>
+</section>
+<section id="how"><h2>How it works</h2>
+<figure class="wide"><div class="scroll" tabindex="0" role="group" aria-label="Controller diagram"><svg viewBox="0 0 1610 545" role="img" aria-label="Diagram of the controller. A policy network sets the gait shape and the feedback gains. The gait trajectories and the feedback controllers drive the joints of Cassie in MuJoCo."><defs><marker id="k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1c1c1c"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a1c2c"/></marker></defs><rect width="1610" height="545" fill="#fff"/><rect x="200" y="150" width="250" height="210" rx="3" fill="#fff" stroke="#1c1c1c" stroke-width="2"/><text x="325" y="205" font-size="28" font-weight="650" fill="#1c1c1c" text-anchor="middle">Policy network</text><text x="325" y="243" font-size="23" font-weight="400" fill="#5b5b5b" text-anchor="middle">trained with PPO</text><text x="325" y="290" font-size="23" font-weight="400" fill="#1c1c1c" text-anchor="middle">12 inputs</text><text x="325" y="320" font-size="23" font-weight="400" fill="#1c1c1c" text-anchor="middle">43 outputs</text><text x="325" y="132" font-size="22" font-weight="400" fill="#5b5b5b" text-anchor="middle">250 Hz</text><text x="80" y="243" font-size="25" font-weight="400" fill="#1c1c1c" text-anchor="middle">Desired</text><text x="80" y="273" font-size="25" font-weight="400" fill="#1c1c1c" text-anchor="middle">speed</text><path d="M134 255 H194" fill="none" stroke="#1c1c1c" stroke-width="2.2" marker-end="url(#k)"/><rect x="640" y="60" width="400" height="110" rx="3" fill="#fff" stroke="#1c1c1c" stroke-width="2"/><text x="840" y="105" font-size="27" font-weight="650" fill="#1c1c1c" text-anchor="middle">Gait trajectories</text><text x="840" y="142" font-size="22" font-weight="400" fill="#5b5b5b" text-anchor="middle">hybrid zero dynamics, Bézier curves</text><rect x="640" y="225" width="400" height="230" rx="3" fill="#fff" stroke="#1c1c1c" stroke-width="2"/><text x="840" y="262" font-size="27" font-weight="650" fill="#1c1c1c" text-anchor="middle">Feedback controllers</text><rect x="660" y="280" width="360" height="52" rx="3" fill="#fbf1f2" stroke="#8a1c2c" stroke-width="2"/><text x="840" y="314" font-size="23" font-weight="600" fill="#8a1c2c" text-anchor="middle">Forward steps: sliding mode</text><rect x="660" y="340" width="360" height="46" rx="3" fill="#fff" stroke="#b9b9b9" stroke-width="1.5"/><text x="840" y="371" font-size="23" font-weight="400" fill="#1c1c1c" text-anchor="middle">Sideways steps: linear</text><rect x="660" y="394" width="360" height="46" rx="3" fill="#fff" stroke="#b9b9b9" stroke-width="1.5"/><text x="840" y="425" font-size="23" font-weight="400" fill="#1c1c1c" text-anchor="middle">Torso angles: PD</text><path d="M640 40 V30 H1300 V40" fill="none" stroke="#5b5b5b" stroke-width="1.5"/><rect x="930" y="15" width="80" height="30" fill="#fff"/><text x="970" y="37" font-size="22" font-weight="400" fill="#5b5b5b" text-anchor="middle">2 kHz</text><path d="M450 205 H505 V115 H634" fill="none" stroke="#1c1c1c" stroke-width="2.2" marker-end="url(#k)"/><path d="M450 305 H634" fill="none" stroke="#1c1c1c" stroke-width="2.2" marker-end="url(#k)"/><text x="570" y="100" font-size="22" font-weight="400" fill="#1f5f8b" text-anchor="middle">gait shape</text><text x="545" y="292" font-size="22" font-weight="400" fill="#1f5f8b" text-anchor="middle">gains</text><rect x="1130" y="175" width="170" height="120" rx="3" fill="#fff" stroke="#1c1c1c" stroke-width="2"/><text x="1215" y="225" font-size="27" font-weight="650" fill="#1c1c1c" text-anchor="middle">Joint</text><text x="1215" y="260" font-size="27" font-weight="650" fill="#1c1c1c" text-anchor="middle">control</text><path d="M1040 115 H1215 V169" fill="none" stroke="#1c1c1c" stroke-width="2.2" marker-end="url(#k)"/><path d="M1040 340 H1215 V301" fill="none" stroke="#1c1c1c" stroke-width="2.2" marker-end="url(#k)"/><rect x="1390" y="150" width="190" height="170" rx="3" fill="#fff" stroke="#1c1c1c" stroke-width="2"/><text x="1485" y="215" font-size="30" font-weight="650" fill="#1c1c1c" text-anchor="middle">Cassie</text><text x="1485" y="252" font-size="23" font-weight="400" fill="#5b5b5b" text-anchor="middle">in MuJoCo</text><path d="M1300 235 H1384" fill="none" stroke="#1c1c1c" stroke-width="2.2" marker-end="url(#k)"/><text x="1342" y="220" font-size="20" font-weight="400" fill="#1f5f8b" text-anchor="middle">torque</text><path d="M1485 320 V520 H325 V366" fill="none" stroke="#1c1c1c" stroke-width="2.2" marker-end="url(#k)"/><path d="M840 520 V461" fill="none" stroke="#1c1c1c" stroke-width="2.2" marker-end="url(#k)"/><text x="1160" y="508" font-size="22" font-weight="400" fill="#1f5f8b" text-anchor="middle">measured speed, torso angles and rates</text></svg></div></figure>
+<ul class="steps">
+<li><b>Policy network</b><span>It reads the commanded and measured speeds and the torso angles, 250 times per second. It shapes the walking pattern instead of moving each joint directly, so it can stay small.</span></li>
+<li><b>Gait trajectories</b><span>These are smooth Bézier curves for the hip and knee joints.</span></li>
+<li><b>Feedback controllers</b><span>They run 2,000 times per second. A second-order sliding mode controller sets how far each forward step lands. This helps the robot stay up when it is pushed. Simpler controllers set the sideways step and keep the torso upright.</span></li>
+</ul>
+</section>
+<section id="credits"><h2>Credits</h2>
+<p>I did this project under the supervision of Dr. Fares Abu-Dakka. Many thanks to him for his guidance and help. The results are preliminary, from 2021, and have not been tested on the real robot.</p>
+<ul class="cred">
+<li><b>Method.</b> The project started as a re-simulation of <a href="https://arxiv.org/abs/1910.01748">Castillo et al., 2019</a>. The idea of shaping the gait with Bézier polynomials comes from that paper. This project adds a second-order sliding mode controller for the forward step.</li>
+<li><b>Code.</b> The code base is forked from Oregon State University's <a href="https://github.com/osudrl/RSS-2020-learning-memory-based-control">RSS 2020 repository</a> by <a href="https://arxiv.org/abs/2006.02402">Siekmann et al., 2020</a>. The simulator is their <a href="https://github.com/osudrl/cassie-mujoco-sim">cassie-mujoco-sim</a>.</li>
+</ul></section>
+<footer><ul><li><a href="https://github.com/ibrahim-albool/cassie-mujoco-HZD">Code on GitHub</a></li><li><a href="../">All my work</a></li><li><a href="mailto:ialbool@uci.edu">Email</a></li></ul></footer>
+</main>
+</div>
+<script>
+const v=[...document.querySelectorAll('video')],b=document.getElementById('motion');let on=true;
+const set=x=>{on=x;v.forEach(e=>x?e.play().catch(()=>{}):e.pause());b.textContent=x?'Pause the clips':'Play the clips';b.setAttribute('aria-pressed',String(!x))};
+b.onclick=()=>set(!on);if(matchMedia('(prefers-reduced-motion: reduce)').matches)set(false);
+/* when this page is shown inside another site, open outside links in a new tab */
+if(window.top!==window.self)document.querySelectorAll('a[href^="http"]').forEach(a=>{a.target='_blank';a.rel='noopener'});
+</script>
+</body>
+</html>
