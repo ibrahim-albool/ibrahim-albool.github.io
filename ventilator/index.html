@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emergency ventilator | Ibrahim Albool</title>
+<meta name="description" content="Covent, an emergency ventilator built in about 70 days during the COVID-19 shortage. Accredited by the respiration lab at Arab American University in Palestine.">
+<link rel="canonical" href="https://ibrahim-albool.github.io/ventilator/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%238a1c2c'/%3E%3Cpath d='M6 22C11 22 11 8 16 8s5 14 10 14' fill='none' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta property="og:title" content="A ventilator built in 70 days">
+<meta property="og:description" content="Covent, an emergency ventilator built in about 70 days during the COVID-19 shortage. Accredited by the respiration lab at Arab American University in Palestine.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ibrahim-albool.github.io/ventilator/">
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;overflow-wrap:break-word}
+h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+svg{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+cite{font-style:normal}
+.skip{position:absolute;left:-999px;top:0;background:#fff;color:#000;padding:12px;z-index:9}
+.skip:focus{left:8px;top:8px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+:root{--ox:#8a1c2c;--focus:#8a1c2c}
+body{background:#fff;color:#111;font:18px/1.55 "STIX Two Text","STIX Two","Times New Roman",Times,serif;font-kerning:normal;text-rendering:optimizeLegibility}
+.page{max-width:1280px;margin:0 auto}
+.side{position:fixed;top:0;bottom:0;width:296px;padding:48px 32px 24px 40px;overflow-y:auto;border-right:1px solid #111}
+.side .name{font-size:34px;line-height:1.12;font-weight:600;letter-spacing:-.005em}
+.side .name a{text-decoration:none;display:inline-block;min-height:44px}
+.role{margin-top:14px;font-size:17px;line-height:1.45}
+.side nav{margin-top:22px;border-top:1px solid #bbb;padding-top:8px}
+.side .links{margin-top:8px;border-top:1px solid #bbb;padding-top:8px}
+.side li a,.more{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+.side nav a{text-decoration:none}.side nav a:hover{text-decoration:underline}
+a{color:var(--ox)}
+.side .name a,.side nav a{color:#111}
+.side .links{display:flex;flex-direction:column;align-items:flex-start}
+main{margin-left:296px;padding:48px 48px 0 56px}
+h1{font-size:clamp(30px,3.1vw,38px);line-height:1.2;font-weight:500;max-width:22em;letter-spacing:-.005em;text-wrap:balance}
+.support{margin-top:14px;max-width:62ch}
+.tall{margin:32px 0 8px;max-width:880px}
+.tall svg{width:100%;height:auto}
+.tall .fn{display:none}
+svg text{font-family:"STIX Two Text","Times New Roman",serif;fill:#111}
+figcaption{font-size:15px;line-height:1.45;color:#333}
+.sub+.sub{margin-top:36px}
+.sub p{margin-top:10px;font-size:16px;line-height:1.4;text-align:center;text-wrap:balance}
+.tall figcaption{margin-top:24px;max-width:70ch}
+section{margin-top:56px;scroll-margin-top:24px}
+h2{font-size:26px;font-weight:600;line-height:1.25;border-bottom:1px solid #111;padding-bottom:6px;margin-bottom:20px}
+h3{font-size:19px;font-weight:700;line-height:1.35;margin-bottom:4px}
+.entry{display:grid;grid-template-columns:minmax(0,1fr) 252px;gap:16px 36px;margin-bottom:28px}
+.entry p+p,.entry p{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.entry p+p{text-indent:1.5em}
+.entry p:has(.more){text-indent:0;text-align:left}
+.paper{margin-bottom:64px}
+.paper>p{max-width:70ch}.paper>p+p{margin-top:.4em}.lk{margin-top:0}
+.paper figure{margin-top:14px}
+.lk{display:flex;flex-wrap:wrap;column-gap:24px}
+.facts{margin:14px 0 4px;max-width:860px;border-top:1px solid #ccc}
+.facts div{display:grid;grid-template-columns:150px minmax(0,1fr);column-gap:24px;padding:9px 0;border-bottom:1px solid #ccc}
+.facts dt{font-weight:600}.facts dd{margin:0;max-width:66ch}
+.bench{border-collapse:collapse;width:100%;margin:16px 0 14px;font-size:17px;line-height:1.4;border-top:1.5px solid #111;border-bottom:1.5px solid #111}
+.bench th{text-align:left;font-weight:600;border-bottom:1px solid #111;padding:7px 16px 7px 0}
+.bench td{padding:7px 16px 7px 0;vertical-align:top}.bench tr>*:last-child{padding-right:0}
+.bench .c2{white-space:nowrap}
+.res{margin-top:.5em}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}
+.duo .sub+.sub{margin-top:0}
+.an{width:100%;height:auto;aspect-ratio:420/300}.bots .an{aspect-ratio:420/280}
+.paper figcaption{margin-top:14px;color:#555}
+.bots{row-gap:44px}.bots h3{margin-top:12px}
+#motion{font:inherit;font-size:16px;color:var(--ox);background:none;border:0;border-bottom:1px solid;padding:0;margin:0 0 24px;min-height:44px;cursor:pointer}
+.margin svg{width:100%;height:auto;max-width:320px}
+.margin svg text{font-size:17px}.margin svg text.num{font-size:24px}
+.margin figcaption{margin-top:6px}
+.pubs li,.jobs li{max-width:70ch}
+.entry.bot p{text-indent:0}
+.bot .margin svg{max-width:200px}
+.pubs li{margin-bottom:12px;padding-left:2em;text-indent:-2em}
+.ttl a{padding:13px 0}
+.ttl cite{font-style:italic}.ttl a{font-style:italic}
+.jobs li{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;margin-bottom:14px}
+.jobs h3{margin:0;grid-column:1}.jobs .role{grid-column:1;margin:0;font-size:18px;font-style:italic}
+.jobs .yr{grid-column:2;grid-row:1;font-variant-numeric:tabular-nums}
+footer{margin-top:56px;border-top:1px solid #111;padding:20px 0 48px}
+footer h2{border:0;margin:0}
+footer ul{display:flex;flex-wrap:wrap;column-gap:24px}
+footer a{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+@media (max-width:1179px){
+ .entry{grid-template-columns:minmax(0,1fr)}
+ .tall .fw{display:none}.tall .fn{display:block;max-width:500px;margin:0 auto}
+}
+@media (max-width:860px){
+ .side{position:static;width:auto;border:0;padding:16px 20px 0;overflow:visible}
+ .side .name{font-size:28px}
+ .role{margin-top:4px;font-size:16px}
+ .side nav{margin-top:8px;padding-top:0;border-top:1px solid #111;border-bottom:1px solid #111}
+ .side nav ul{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;column-gap:4px;font-size:16px}
+ .side .links{flex-direction:row;flex-wrap:wrap;column-gap:4px;justify-content:space-between;font-size:16px;border:0;padding:0;margin-top:4px}
+ main{margin:0;padding:12px 20px 0}
+ h1{font-size:28px}
+ .entry p+p,.entry p{text-align:left}
+ .duo{grid-template-columns:minmax(0,1fr)}
+ .facts div{grid-template-columns:minmax(0,1fr);row-gap:2px}
+ .bench,.bench tbody{display:block}.bench thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .bench tr{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;padding:9px 0;border-bottom:1px solid #ccc}.bench tr:last-child{border:0}
+ .bench td{padding:0}.bench .c0{font-weight:600;order:1}.bench .c2{order:2;color:var(--ox);font-weight:600}.bench .c1{order:3;grid-column:1/-1;color:#444}.bench .c3{order:4;grid-column:1/-1}
+ .an{width:calc(100% + 24px);max-width:none;margin-left:-12px}
+}
+
+@media (min-width:861px) and (max-height:840px) and (pointer:fine){.side{padding-top:30px;padding-bottom:12px}.side .name{font-size:30px}.side .name a{min-height:0}.role{margin-top:10px;font-size:16px;line-height:1.4}.side nav{margin-top:14px;padding-top:6px}.side .links{margin-top:6px;padding-top:6px}.side li a{min-height:29px}}
+
+video,img{display:block;width:100%;height:auto}
+main p{max-width:68ch}main p+p{margin-top:.7em}
+.top{display:flex;flex-wrap:wrap;column-gap:28px;margin-top:10px}
+.grid{display:grid;gap:24px 32px;margin:24px 0 0;max-width:880px}.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.wide{margin:24px 0 0;max-width:880px}
+.grid figcaption,.wide figcaption{margin-top:8px;max-width:70ch}
+.wide svg,.grid svg{width:100%;height:auto}
+h3{margin-top:32px}h2+h3{margin-top:0}
+.steps{list-style:none;margin-top:28px;max-width:860px;border-top:1px solid #ccc}
+.steps li{display:grid;grid-template-columns:200px minmax(0,1fr);column-gap:24px;padding:10px 0;border-bottom:1px solid #ccc}
+.steps b{font-weight:600}
+.cred li{max-width:68ch;margin-top:14px}
+#motion{margin:12px 0 0}
+@media (max-width:860px){.side nav ul{grid-template-columns:repeat(3,auto)}.top{display:none}.steps li{grid-template-columns:minmax(0,1fr)}.grid{gap:20px 16px}}
+.vid{display:block;width:100%;aspect-ratio:16/9;border:1px solid #c9d3dc;background:#111}.anim{max-width:600px}.ph{display:none!important}.mid{align-items:center}
+@media (max-width:620px){.dk{display:none!important}.ph{display:block!important}.c2.st{grid-template-columns:minmax(0,1fr)}}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="page">
+<header class="side">
+<p class="name"><a href="../">Ibrahim Albool</a></p>
+<p class="role">Covent, an emergency ventilator. Palestine, 2020.</p>
+<nav aria-label="Sections"><ul><li><a href="#results">Results</a></li><li><a href="#how">How it works</a></li><li><a href="#about">About</a></li></ul></nav>
+<ul class="links"><li><a href="#video">Video</a></li><li><a href="../">All my work</a></li></ul>
+</header>
+<main id="main">
+<h1>A ventilator built in 70 days</h1>
+<p class="support">In 2020 there were not enough ventilators for COVID-19 patients. I led a team that built one locally in about 70 days. We called it Covent. It was accredited as an emergency ventilator by the respiration lab at Arab American University in Palestine.</p>
+<p class="top"><a class="more" href="#video">Video</a></p>
+<figure class="wide"><img src="covent-in-the-lab.jpg" width="1280" height="878" alt="The Covent ventilator next to a hospital bed. Its tubes are connected to a training model of the lungs."><figcaption>Covent, on the right, during a test at Arab American University. It is breathing for a training model with artificial lungs.</figcaption></figure>
+<section id="results"><h2>Results</h2>
+<dl class="facts"><div><dt>Time</dt><dd>About 70 days from the start to a working ventilator.</dd></div><div><dt>Accreditation</dt><dd>Accredited as an emergency ventilator by the respiration lab at Arab American University.</dd></div><div><dt>My part</dt><dd>I led the team. I built the software, the control system and the electronic boards.</dd></div></dl>
+</section>
+<section id="video"><h2>Video</h2>
+<figure class="wide"><iframe class="vid" src="https://drive.google.com/file/d/1n0BVM0akAEtQaZcwVEoJRcGqvuL0-G7Y/preview" title="Covent ventilator demo" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe><figcaption>A demo of the prototype at the Faculty of Allied Medical Sciences and the Faculty of Nursing, Arab American University.</figcaption></figure>
+</section>
+<section id="how"><h2>How it works</h2>
+<figure class="wide anim"><svg class="an" data-fig="vent" viewBox="0 0 420 280" role="img" aria-label="A motor drives a piston that fills a pair of lungs. A display shows pressure, flow and volume."></svg><figcaption>A motor pushes a piston, which fills the lungs. Illustration.</figcaption></figure>
+<button id="motion" type="button" aria-pressed="false" hidden>Pause the figures</button>
+<ul class="steps"><li><b>Breathing in</b><span>A motor pushes a piston that sends mixed air to the patient. I measured how the piston and an artificial lung behave together. The controller (LQR) is built from six versions of that model.</span></li><li><b>Breathing out</b><span>Some pressure must stay in the lungs so they do not collapse. A sliding mode controller holds it. This type of controller copes well when the system changes.</span></li><li><b>Smaller loops</b><span>The other loops use PID controllers that adjust their settings as conditions change.</span></li><li><b>Screen</b><span>A Raspberry Pi shows pressure, volume and air flow. Staff can change the settings on it.</span></li><li><b>Electronics</b><span>The boards are my own design, built around a dsPIC33 microcontroller.</span></li></ul>
+<div class="grid c2 st"><figure class=""><img src="electronics.jpg" width="1000" height="750" alt="Two circuit boards, a power supply and the piston unit on a workbench." loading="lazy"><figcaption>The main boards, the power supply and the piston unit, at the back.</figcaption></figure><figure class=""><img src="on-the-bench.jpg" width="1000" height="750" alt="The same electronics during assembly, with air tubes connected." loading="lazy"><figcaption>The electronics and the air tubes during assembly.</figcaption></figure></div>
+</section>
+<section id="about"><h2>About this project</h2>
+<p>Covent was a team project during the COVID-19 shortage in 2020. I was the team lead and worked mainly on the software, the control system and the electronics.</p>
+</section>
+<footer><ul><li><a href="#video">Video</a></li><li><a href="../">All my work</a></li><li><a href="mailto:ialbool@uci.edu">Email</a></li></ul></footer>
+</main>
+</div>
+<script>
+{const OX='#8a1c2c',INK='#1b1d20',SL='#3f566b',SAFE='#1f6a94',PALE='#eef2f5',MID='#c9d3dc',LINE='#d3d8dd',GRAY='#8b959d';
+const n1=v=>+v.toFixed(1),P=p=>n1(p[0])+','+n1(p[1]),cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,k)=>a+(b-a)*k;
+const sm=k=>{k=cl(k);return k*k*(3-2*k)},seg=(t,a,b)=>sm((t-a)/(b-a)),TAU=Math.PI*2,{sin,cos,PI,abs,hypot,atan2,sqrt,max,min,floor,exp}=Math;
+const poly=(q,z=1)=>'M'+q.map(P).join('L')+(z?'Z':'');
+const T=(x,y,s,o={})=>`<text x="${n1(x)}" y="${n1(y)}" font-size="${o.s||15}" text-anchor="${o.a||'middle'}" style="fill:${o.f||INK}"${o.b?' font-weight="600"':''}${o.i?' font-style="italic"':''}${o.o!=null?` opacity="${n1(o.o*10)/10}"`:''}>${s}</text>`;
+const pa=(d,f='none',s='none',w=1.5,x='')=>`<path d="${d}" fill="${f}" stroke="${s}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" ${x}/>`;
+const ci=(x,y,r,f='#fff',s=INK,w=1.5,x2='')=>`<circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(r)}" fill="${f}" stroke="${s}" stroke-width="${w}" ${x2}/>`;
+const re=(x,y,w,h,f,s='none',sw=1.5,r=0,x2='')=>`<rect x="${n1(x)}" y="${n1(y)}" width="${n1(max(0,w))}" height="${n1(max(0,h))}" rx="${r}" fill="${f}" stroke="${s}" stroke-width="${sw}" ${x2}/>`;
+const G=(tr,s,x='')=>`<g transform="${tr}" ${x}>${s}</g>`;
+const head=(p,a,s=8,f=OX)=>{const q=d=>[p[0]-s*cos(a+d),p[1]-s*sin(a+d)];return pa(`M${P(p)}L${P(q(.42))}L${P([p[0]-s*.68*cos(a),p[1]-s*.68*sin(a)])}L${P(q(-.42))}Z`,f)};
+const limb=(p,q,r1,r2,f='#fff',w=1.6)=>{const a=atan2(q[1]-p[1],q[0]-p[0]),d=max(hypot(q[0]-p[0],q[1]-p[1]),.01),b=Math.acos(cl((r1-r2)/d,-1,1)),z=(c,r,t)=>[c[0]+r*cos(t),c[1]+r*sin(t)];
+ return pa(`M${P(z(p,r1,a+b))}A${n1(r1)},${n1(r1)} 0 1 1 ${P(z(p,r1,a-b))}L${P(z(q,r2,a-b))}A${n1(r2)},${n1(r2)} 0 0 1 ${P(z(q,r2,a+b))}Z`,f,INK,w)};
+const joint=(p,r)=>ci(p[0],p[1],r,SL,INK,1.4)+ci(p[0],p[1],r*.36,'#fff','none');
+const mixc=(a,b,k)=>'#'+[1,3,5].map(i=>Math.round(mix(parseInt(a.substr(i,2),16),parseInt(b.substr(i,2),16),k)).toString(16).padStart(2,'0')).join('');
+const F={};
+/* ---------- emergency ventilator ---------- */
+const VE={V(t){const u=((t%4)+4)%4;return u<1.5?sm(u/1.5):u<1.75?1:exp(-(u-1.75)*2.6)*(1-seg(u,3.2,4))},Q(t){return(this.V(t+.03)-this.V(t-.03))/.06},Pr(t){const u=((t%4)+4)%4;return .14+.62*this.V(t)+(u<1.6?.2*max(0,this.Q(t)):0)}};
+F.vent={H:280,per:4,rest:1.3,draw(t){const V=VE.V(t),u=t%4,insp=u<1.55,exh=u>1.75;let o='';
+ const px=mix(48,118,u<1.75?V:1-seg(u,1.9,3.7)); // piston returns while the patient breathes out
+ o+=pa('M168,72C200,72 206,86 206,104V122','none',INK,13)+pa('M168,72C200,72 206,86 206,104V122','none','#e3edf3',9.4);
+ o+=pa('M206,96H238','none',INK,10)+pa('M206,96H240','none','#e3edf3',6.6)+G('translate(240,96)',re(-2,-9,9,18,SL,INK,1.4,1.5)+(exh?pa('M13,-5h11M13,1h15M13,7h9','none','#7fa3ba',2,`opacity="${n1((1-seg(u,3,3.8))*10)/10}"`):''));
+ o+=re(34,38,132,68,'#f4f8fa',INK,2,3)+re(px+6,41,162-px-6,62,'#d3e5ef')+re(px-6,40,13,64,SL,INK,1.6,1.5)+re(px-6,50,13,3,'#fff')+re(px-6,91,13,3,'#fff');
+ o+=re(6,67,px-12,10,MID,INK,1.5);for(let x=10+((px*1)%8);x<px-10;x+=8)o+=pa(`M${n1(x)},67v4`,'none',INK,1);
+ o+=G(`translate(19,90) rotate(${n1(px*7)})`,ci(0,0,12,'#fff',INK,1.6)+Array.from({length:8},(_,i)=>G(`rotate(${i*45})`,re(-2,-15.5,4,5,INK))).join('')+ci(0,0,3.4,INK,'none'));
+ const path=q=>q<.42?[168+q/.42*20,72]:q<.7?[188+18*sin((q-.42)/.28*PI/2),72+22*(1-cos((q-.42)/.28*PI/2))]:[206,94+(q-.7)/.3*30];
+ if(insp&&u>.12)for(let i=0;i<5;i++)o+=ci(...path((u*1.2+i*.2)%1),2.6,SAFE,'none');
+ if(exh&&u<3.4)for(let i=0;i<4;i++){const q=(u*1.1+i*.25)%1;o+=ci(...(q<.5?[206,124-q*56]:[206+(q-.5)*70,96]),2.6,'#7fa3ba','none')}
+ // lungs
+ const k=.8+.24*V,lung=s=>pa('M7,6C20,2 40,20 47,48C53,72 52,92 44,96C34,100 26,88 13,88C6,88 5,80 5,70Z',mixc('#f3dfe2','#e2a9b2',V),OX,1.9,`transform="scale(${s},1)"`)+pa('M6,16C14,28 22,34 30,54M15,30C13,46 18,58 20,70M24,43C32,46 37,54 40,66','none',OX,1.4,`opacity=".55" transform="scale(${s},1)"`);
+ o+=G(`translate(206,140) scale(${n1(k*100)/100})`,lung(1)+lung(-1))+pa('M206,118V138C206,146 196,146 193,154M206,138C206,146 216,146 219,154','none',INK,8)+pa('M206,118V138C206,146 196,146 193,154M206,138C206,146 216,146 219,154','none','#f7eef0',4.8);
+ // monitor
+ o+=re(276,34,138,196,'#fff',INK,2.2,6)+re(284,42,122,164,'#15202a',INK,1,2)+ci(345,218,4.5,SL,'none')+pa('M320,230L312,250H378L370,230','#dfe6eb',INK,1.8);
+ [['pressure',q=>VE.Pr(q),'#ff9aa8',0,1],['flow',q=>.45+.3*cl(VE.Q(q),-1.5,1.5),'#8fd0ee',1,1],['volume',q=>.08+.84*VE.V(q),'#a8dcb5',2,1]].forEach(([s,f,c,i])=>{const y0=42+i*54.6,q=[];o+=T(289,y0+14,s,{a:'start',f:c,s:13});
+  const W=5.6,now=t+8,x=z=>288+(((z%W)+W)%W)/W*114;let last=-1,d='';for(let z=now-W+.35;z<=now;z+=.04){const X=x(z);d+=(last<0||X<last?'M':'L')+n1(X)+','+n1(y0+50-f(z)*32);last=X}o+=pa(d,'none',c,2)+ci(x(now),y0+50-f(now)*32,3,c,'none')});
+ return o+T(100,26,'motor and piston')+T(206,266,u<1.75?'breathing in':'breathing out',{f:u<1.75?SAFE:INK,b:1})+T(345,268,'live display')}};
+
+const TL=[];
+const FIG=[...document.querySelectorAll('svg[data-fig]')].map(s=>{const f=F[s.dataset.fig];s.setAttribute('viewBox',`0 0 420 ${f.H}`);const g=document.createElementNS('http://www.w3.org/2000/svg','g');s.append(g);if(f.mount)f.mount(g);
+ const show=t=>{const r=f.draw(t);if(r!==undefined)g.innerHTML=r};show(f.rest);return{s,f,show,on:false}}).concat(TL);
+window.seekOnly=(k,t)=>{window.held=1;FIG.forEach(q=>{if(k.includes(q.s.dataset.fig))q.show(t%q.f.per)})};
+window.seek=t=>{window.held=1;FIG.forEach(q=>q.show(t%q.f.per))};window.tl=(k,t)=>{window.held=1;TL.forEach(q=>{if(q.s.dataset.tl===k)q.show(t)})};
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const io=new IntersectionObserver(e=>e.forEach(x=>{const q=FIG.find(z=>z.s===x.target);q.on=x.isIntersecting}),{rootMargin:'40px'});FIG.forEach(q=>io.observe(q.s));
+ let last=0,clock=0,prev=0,play=true;const b=document.getElementById('motion');if(b){b.hidden=false;b.onclick=()=>{play=!play;b.textContent=play?'Pause the figures':'Play the figures';b.setAttribute('aria-pressed',String(!play))}}
+ const loop=n=>{requestAnimationFrame(loop);const d=min(.1,(n-prev)/1000);prev=n;if(window.held||!play)return;clock+=d;if(n-last<30)return;last=n;FIG.forEach(q=>{if(q.on)q.show(clock%q.f.per)})};requestAnimationFrame(loop)}
+}
+/* when this page is shown inside another site, open outside links in a new tab */
+if(window.top!==window.self)document.querySelectorAll('a[href^="http"],a[href$=".pdf"]').forEach(a=>{a.target='_blank';a.rel='noopener'});
+</script>
+</body>
+</html>
