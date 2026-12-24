@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UAV control in wind | Ibrahim Albool</title>
+<meta name="description" content="A small neural network picks which of two controllers flies a drone. It cut the tracking error by a third over 1,000 simulated flights with random pushes. ICUAS 2025.">
+<link rel="canonical" href="https://ibrahim-albool.github.io/uav-control-in-wind/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%238a1c2c'/%3E%3Cpath d='M6 22C11 22 11 8 16 8s5 14 10 14' fill='none' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta property="og:title" content="Switching a drone's controller in flight">
+<meta property="og:description" content="A small neural network picks which of two controllers flies a drone. It cut the tracking error by a third over 1,000 simulated flights with random pushes. ICUAS 2025.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ibrahim-albool.github.io/uav-control-in-wind/">
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;overflow-wrap:break-word}
+h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+svg{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+cite{font-style:normal}
+.skip{position:absolute;left:-999px;top:0;background:#fff;color:#000;padding:12px;z-index:9}
+.skip:focus{left:8px;top:8px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+:root{--ox:#8a1c2c;--focus:#8a1c2c}
+body{background:#fff;color:#111;font:18px/1.55 "STIX Two Text","STIX Two","Times New Roman",Times,serif;font-kerning:normal;text-rendering:optimizeLegibility}
+.page{max-width:1280px;margin:0 auto}
+.side{position:fixed;top:0;bottom:0;width:296px;padding:48px 32px 24px 40px;overflow-y:auto;border-right:1px solid #111}
+.side .name{font-size:34px;line-height:1.12;font-weight:600;letter-spacing:-.005em}
+.side .name a{text-decoration:none;display:inline-block;min-height:44px}
+.role{margin-top:14px;font-size:17px;line-height:1.45}
+.side nav{margin-top:22px;border-top:1px solid #bbb;padding-top:8px}
+.side .links{margin-top:8px;border-top:1px solid #bbb;padding-top:8px}
+.side li a,.more{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+.side nav a{text-decoration:none}.side nav a:hover{text-decoration:underline}
+a{color:var(--ox)}
+.side .name a,.side nav a{color:#111}
+.side .links{display:flex;flex-direction:column;align-items:flex-start}
+main{margin-left:296px;padding:48px 48px 0 56px}
+h1{font-size:clamp(30px,3.1vw,38px);line-height:1.2;font-weight:500;max-width:22em;letter-spacing:-.005em;text-wrap:balance}
+.support{margin-top:14px;max-width:62ch}
+.tall{margin:32px 0 8px;max-width:880px}
+.tall svg{width:100%;height:auto}
+.tall .fn{display:none}
+svg text{font-family:"STIX Two Text","Times New Roman",serif;fill:#111}
+figcaption{font-size:15px;line-height:1.45;color:#333}
+.sub+.sub{margin-top:36px}
+.sub p{margin-top:10px;font-size:16px;line-height:1.4;text-align:center;text-wrap:balance}
+.tall figcaption{margin-top:24px;max-width:70ch}
+section{margin-top:56px;scroll-margin-top:24px}
+h2{font-size:26px;font-weight:600;line-height:1.25;border-bottom:1px solid #111;padding-bottom:6px;margin-bottom:20px}
+h3{font-size:19px;font-weight:700;line-height:1.35;margin-bottom:4px}
+.entry{display:grid;grid-template-columns:minmax(0,1fr) 252px;gap:16px 36px;margin-bottom:28px}
+.entry p+p,.entry p{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.entry p+p{text-indent:1.5em}
+.entry p:has(.more){text-indent:0;text-align:left}
+.paper{margin-bottom:64px}
+.paper>p{max-width:70ch}.paper>p+p{margin-top:.4em}.lk{margin-top:0}
+.paper figure{margin-top:14px}
+.lk{display:flex;flex-wrap:wrap;column-gap:24px}
+.facts{margin:14px 0 4px;max-width:860px;border-top:1px solid #ccc}
+.facts div{display:grid;grid-template-columns:150px minmax(0,1fr);column-gap:24px;padding:9px 0;border-bottom:1px solid #ccc}
+.facts dt{font-weight:600}.facts dd{margin:0;max-width:66ch}
+.bench{border-collapse:collapse;width:100%;margin:16px 0 14px;font-size:17px;line-height:1.4;border-top:1.5px solid #111;border-bottom:1.5px solid #111}
+.bench th{text-align:left;font-weight:600;border-bottom:1px solid #111;padding:7px 16px 7px 0}
+.bench td{padding:7px 16px 7px 0;vertical-align:top}.bench tr>*:last-child{padding-right:0}
+.bench .c2{white-space:nowrap}
+.res{margin-top:.5em}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}
+.duo .sub+.sub{margin-top:0}
+.an{width:100%;height:auto;aspect-ratio:420/300}.bots .an{aspect-ratio:420/280}
+.paper figcaption{margin-top:14px;color:#555}
+.bots{row-gap:44px}.bots h3{margin-top:12px}
+#motion{font:inherit;font-size:16px;color:var(--ox);background:none;border:0;border-bottom:1px solid;padding:0;margin:0 0 24px;min-height:44px;cursor:pointer}
+.margin svg{width:100%;height:auto;max-width:320px}
+.margin svg text{font-size:17px}.margin svg text.num{font-size:24px}
+.margin figcaption{margin-top:6px}
+.pubs li,.jobs li{max-width:70ch}
+.entry.bot p{text-indent:0}
+.bot .margin svg{max-width:200px}
+.pubs li{margin-bottom:12px;padding-left:2em;text-indent:-2em}
+.ttl a{padding:13px 0}
+.ttl cite{font-style:italic}.ttl a{font-style:italic}
+.jobs li{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;margin-bottom:14px}
+.jobs h3{margin:0;grid-column:1}.jobs .role{grid-column:1;margin:0;font-size:18px;font-style:italic}
+.jobs .yr{grid-column:2;grid-row:1;font-variant-numeric:tabular-nums}
+footer{margin-top:56px;border-top:1px solid #111;padding:20px 0 48px}
+footer h2{border:0;margin:0}
+footer ul{display:flex;flex-wrap:wrap;column-gap:24px}
+footer a{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+@media (max-width:1179px){
+ .entry{grid-template-columns:minmax(0,1fr)}
+ .tall .fw{display:none}.tall .fn{display:block;max-width:500px;margin:0 auto}
+}
+@media (max-width:860px){
+ .side{position:static;width:auto;border:0;padding:16px 20px 0;overflow:visible}
+ .side .name{font-size:28px}
+ .role{margin-top:4px;font-size:16px}
+ .side nav{margin-top:8px;padding-top:0;border-top:1px solid #111;border-bottom:1px solid #111}
+ .side nav ul{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;column-gap:4px;font-size:16px}
+ .side .links{flex-direction:row;flex-wrap:wrap;column-gap:4px;justify-content:space-between;font-size:16px;border:0;padding:0;margin-top:4px}
+ main{margin:0;padding:12px 20px 0}
+ h1{font-size:28px}
+ .entry p+p,.entry p{text-align:left}
+ .duo{grid-template-columns:minmax(0,1fr)}
+ .facts div{grid-template-columns:minmax(0,1fr);row-gap:2px}
+ .bench,.bench tbody{display:block}.bench thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .bench tr{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;padding:9px 0;border-bottom:1px solid #ccc}.bench tr:last-child{border:0}
+ .bench td{padding:0}.bench .c0{font-weight:600;order:1}.bench .c2{order:2;color:var(--ox);font-weight:600}.bench .c1{order:3;grid-column:1/-1;color:#444}.bench .c3{order:4;grid-column:1/-1}
+ .an{width:calc(100% + 24px);max-width:none;margin-left:-12px}
+}
+
+@media (min-width:861px) and (max-height:840px) and (pointer:fine){.side{padding-top:30px;padding-bottom:12px}.side .name{font-size:30px}.side .name a{min-height:0}.role{margin-top:10px;font-size:16px;line-height:1.4}.side nav{margin-top:14px;padding-top:6px}.side .links{margin-top:6px;padding-top:6px}.side li a{min-height:29px}}
+
+video,img{display:block;width:100%;height:auto}
+main p{max-width:68ch}main p+p{margin-top:.7em}
+.top{display:flex;flex-wrap:wrap;column-gap:28px;margin-top:10px}
+.grid{display:grid;gap:24px 32px;margin:24px 0 0;max-width:880px}.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.wide{margin:24px 0 0;max-width:880px}
+.grid figcaption,.wide figcaption{margin-top:8px;max-width:70ch}
+.wide svg,.grid svg{width:100%;height:auto}
+h3{margin-top:32px}h2+h3{margin-top:0}
+.steps{list-style:none;margin-top:28px;max-width:860px;border-top:1px solid #ccc}
+.steps li{display:grid;grid-template-columns:200px minmax(0,1fr);column-gap:24px;padding:10px 0;border-bottom:1px solid #ccc}
+.steps b{font-weight:600}
+.cred li{max-width:68ch;margin-top:14px}
+#motion{margin:12px 0 0}
+@media (max-width:860px){.side nav ul{grid-template-columns:repeat(3,auto)}.top{display:none}.steps li{grid-template-columns:minmax(0,1fr)}.grid{gap:20px 16px}}
+.fly{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.small{margin-top:36px}.note{margin-top:28px}.cap{font-size:15px;line-height:1.45;color:#333;margin-top:14px;max-width:76ch}.ph{display:none!important}@media (max-width:620px){.dk{display:none!important}.ph{display:block!important}.fly,.small{grid-template-columns:minmax(0,1fr)}}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="page">
+<header class="side">
+<p class="name"><a href="../">Ibrahim Albool</a></p>
+<p class="role">UAV control in wind. UNC Charlotte, published at ICUAS 2025.</p>
+<nav aria-label="Sections"><ul><li><a href="#results">Results</a></li><li><a href="#how">How it works</a></li><li><a href="#about">About</a></li></ul></nav>
+<ul class="links"><li><a href="https://escholarship.org/uc/item/834748zd">Paper</a></li><li><a href="https://github.com/ibrahim-albool/precision_wind_project">Code on GitHub</a></li><li><a href="../">All my work</a></li></ul>
+</header>
+<main id="main">
+<h1>Switching a drone's controller in flight</h1>
+<p class="support">A drone has two flight controllers with different strengths. A small neural network picks which one flies at every moment. Over 1,000 simulated flights with random pushes, it cut the tracking error by a third compared with a single controller. Published at ICUAS 2025.</p>
+<p class="top"><a class="more" href="https://escholarship.org/uc/item/834748zd">Paper</a><a class="more" href="https://github.com/ibrahim-albool/precision_wind_project">Code on GitHub</a></p>
+<div class="grid fly"><figure><svg class="fl" data-k="c0" viewBox="0 0 420 272" role="img" aria-label="One drone with Controller 0. The push throws it off the path and it slowly comes back."></svg><figcaption><b>Controller 0 alone.</b> It survives the push but is thrown 0.45 m off the path.</figcaption></figure><figure><svg class="fl" data-k="c1" viewBox="0 0 420 272" role="img" aria-label="One drone with Controller 1. It follows the path until the push, then goes unstable."></svg><figcaption><b>Controller 1 alone.</b> It follows the path well. The push makes it unstable within about 0.2 seconds.</figcaption></figure><figure><svg class="fl" data-k="sw" viewBox="0 0 420 272" role="img" aria-label="One drone with the learned switching. The push throws it off the path only a little."></svg><figcaption><b>Learned switching.</b> It stays stable and is thrown only 0.27 m off the path.</figcaption></figure></div>
+<p class="cap">Three simulated flights at real speed, traced from Figures 3 and 8 of the paper. The grey loop is the path to follow. A push of 15 N hits each drone at 5 seconds. The trail is <b style="color:#1f6a94">blue</b> while Controller 0 flies and <b style="color:#8a1c2c">red</b> while Controller 1 flies.</p>
+<button id="motion" type="button" aria-pressed="false">Pause the figure</button>
+<section id="results"><h2>Results</h2>
+<figure class="wide"><svg class="dk" viewBox="0 0 760 350" role="img" aria-label="Distance from the path over time for the three flights. After the push at 5 seconds, Controller 0 reaches 0.45 metres, the learned switching 0.27 metres, and Controller 1 goes unstable."><path d="M48,258.0H748" stroke="#8b959d"/><text x="40" y="263.0" font-size="15" text-anchor="end">0</text><path d="M48,208.2H748" stroke="#e3e7ea"/><text x="40" y="213.2" font-size="15" text-anchor="end">0.2</text><path d="M48,158.4H748" stroke="#e3e7ea"/><text x="40" y="163.4" font-size="15" text-anchor="end">0.4</text><path d="M48,108.7H748" stroke="#e3e7ea"/><text x="40" y="113.7" font-size="15" text-anchor="end">0.6</text><path d="M48,58.9H748" stroke="#e3e7ea"/><text x="40" y="63.9" font-size="15" text-anchor="end">0.8</text><rect x="578.3" y="34" width="21.2" height="224.0" fill="#f0c9a0" opacity=".7"/><text x="572.3" y="47" font-size="15" text-anchor="end">push</text><text x="610.1" y="47" font-size="15" style="fill:#8a1c2c">unstable</text><path d="M48.0,58.9L58.6,64.6L69.2,64.9L79.8,66.4L90.4,73.6L101.0,89.0L111.6,111.9L122.2,139.8L132.8,170.1L143.5,200.3L154.1,227.9L164.7,245.8L175.3,232.6L185.9,214.4L196.5,199.5L207.1,188.3L217.7,181.1L228.3,177.6L238.9,177.6L249.5,179.8L260.1,183.8L270.7,189.1L281.3,195.0L291.9,201.3L302.5,207.7L313.2,213.7L323.8,219.4L334.4,225.1L345.0,230.4L355.6,234.9L366.2,238.6L376.8,241.6L387.4,244.1L398.0,246.3L408.6,248.3L419.2,250.0L429.8,251.3L440.4,252.3L451.0,253.0L461.6,253.5L472.2,254.0L482.8,254.5L493.5,254.5L504.1,254.8L514.7,255.0L525.3,255.0L535.9,255.3L546.5,255.3L557.1,255.5L567.7,255.3L578.3,255.3L588.9,234.4L599.5,218.7L610.1,190.3L620.7,167.9L631.3,158.9L641.9,147.0L652.5,146.0L663.2,162.2L673.8,176.9L684.4,194.5L695.0,212.7L705.6,227.4L716.2,248.3L726.8,242.6L737.4,229.9L748.0,219.2" fill="none" stroke="#1f6a94" stroke-width="2.2" stroke-linejoin="round"/><path d="M48.0,58.9L58.6,79.0L69.2,97.2L79.8,118.9L90.4,144.5L101.0,169.6L111.6,191.3L122.2,208.0L132.8,219.4L143.5,227.1L154.1,232.6L164.7,236.1L175.3,237.6L185.9,237.6L196.5,236.8L207.1,235.8L217.7,235.4L228.3,234.9L238.9,234.1L249.5,233.6L260.1,232.9L270.7,232.1L281.3,231.6L291.9,231.1L302.5,231.4L313.2,232.1L323.8,233.6L334.4,235.6L345.0,238.6L355.6,241.8L366.2,245.3L376.8,248.5L387.4,251.0L398.0,251.8L408.6,251.0L419.2,249.5L429.8,247.8L440.4,246.6L451.0,245.8L461.6,245.6L472.2,245.6L482.8,245.8L493.5,246.3L504.1,247.0L514.7,247.8L525.3,248.8L535.9,250.0L546.5,251.0L557.1,251.8L567.7,252.0L578.3,255.3" fill="none" stroke="#8a1c2c" stroke-width="2.2" stroke-linejoin="round"/><path d="M48.0,58.9L58.6,77.8L69.2,95.0L79.8,116.6L90.4,143.0L101.0,170.9L111.6,196.3L122.2,215.7L132.8,226.4L143.5,228.1L154.1,224.9L164.7,221.4L175.3,219.7L185.9,219.7L196.5,220.4L207.1,222.2L217.7,224.2L228.3,226.6L238.9,229.4L249.5,231.6L260.1,234.4L270.7,236.6L281.3,238.8L291.9,240.6L302.5,242.1L313.2,243.3L323.8,244.6L334.4,245.8L345.0,246.8L355.6,248.0L366.2,249.0L376.8,249.8L387.4,250.5L398.0,251.0L408.6,251.3L419.2,251.3L429.8,251.3L440.4,251.5L451.0,251.8L461.6,252.0L472.2,252.3L482.8,252.5L493.5,253.0L504.1,253.3L514.7,254.0L525.3,254.3L535.9,254.3L546.5,253.8L557.1,252.8L567.7,252.0L578.3,252.3L588.9,233.6L599.5,226.4L610.1,200.8L620.7,193.3L631.3,197.5L641.9,207.7L652.5,218.4L663.2,223.9L673.8,239.3L684.4,243.6L695.0,255.0L705.6,254.0L716.2,249.5L726.8,245.8L737.4,242.3L748.0,237.3" fill="none" stroke="#1b1d20" stroke-width="2.8" stroke-linejoin="round"/><path d="M578.3,255.3L603.3,34" fill="none" stroke="#8a1c2c" stroke-width="2.2" stroke-dasharray="5 4"/><text x="14" y="13" font-size="15">distance from the path (m)</text><path d="M354,8h22" stroke="#1f6a94" stroke-width="2.6"/><text x="382" y="13" font-size="15">Controller 0</text><path d="M480,8h22" stroke="#8a1c2c" stroke-width="2.6"/><text x="508" y="13" font-size="15">Controller 1</text><path d="M606,8h22" stroke="#1b1d20" stroke-width="3.4"/><text x="634" y="13" font-size="15">learned switching</text><rect x="48.0" y="288" width="23.3" height="16" fill="#8a1c2c"/><rect x="71.3" y="288" width="29.7" height="16" fill="#1f6a94"/><rect x="101.0" y="288" width="6.4" height="16" fill="#8a1c2c"/><rect x="107.4" y="288" width="22.3" height="16" fill="#1f6a94"/><rect x="129.7" y="288" width="72.1" height="16" fill="#8a1c2c"/><rect x="201.8" y="288" width="13.8" height="16" fill="#1f6a94"/><rect x="215.6" y="288" width="26.5" height="16" fill="#8a1c2c"/><rect x="242.1" y="288" width="13.8" height="16" fill="#1f6a94"/><rect x="255.9" y="288" width="117.7" height="16" fill="#8a1c2c"/><rect x="373.6" y="288" width="5.3" height="16" fill="#1f6a94"/><rect x="378.9" y="288" width="5.3" height="16" fill="#8a1c2c"/><rect x="384.2" y="288" width="5.3" height="16" fill="#1f6a94"/><rect x="389.5" y="288" width="8.5" height="16" fill="#8a1c2c"/><rect x="398.0" y="288" width="10.6" height="16" fill="#1f6a94"/><rect x="408.6" y="288" width="28.6" height="16" fill="#8a1c2c"/><rect x="437.2" y="288" width="5.3" height="16" fill="#1f6a94"/><rect x="442.5" y="288" width="56.3" height="16" fill="#8a1c2c"/><rect x="498.8" y="288" width="9.5" height="16" fill="#1f6a94"/><rect x="508.3" y="288" width="12.7" height="16" fill="#8a1c2c"/><rect x="521.0" y="288" width="23.4" height="16" fill="#1f6a94"/><rect x="544.4" y="288" width="203.6" height="16" fill="#8a1c2c"/><text x="48.0" y="278.0" font-size="15" text-anchor="middle">0</text><text x="154.1" y="278.0" font-size="15" text-anchor="middle">1</text><text x="260.1" y="278.0" font-size="15" text-anchor="middle">2</text><text x="366.2" y="278.0" font-size="15" text-anchor="middle">3</text><text x="472.2" y="278.0" font-size="15" text-anchor="middle">4</text><text x="578.3" y="278.0" font-size="15" text-anchor="middle">5</text><text x="684.4" y="278.0" font-size="15" text-anchor="middle">6 s</text><text x="48" y="322" font-size="15">which controller the policy uses: <tspan style="fill:#1f6a94">Controller 0</tspan>, <tspan style="fill:#8a1c2c">Controller 1</tspan></text></svg><svg class="ph" viewBox="0 0 380 350" role="img" aria-label="Distance from the path over time for the three flights. After the push at 5 seconds, Controller 0 reaches 0.45 metres, the learned switching 0.27 metres, and Controller 1 goes unstable."><path d="M48,258.0H368" stroke="#8b959d"/><text x="40" y="263.0" font-size="15" text-anchor="end">0</text><path d="M48,213.6H368" stroke="#e3e7ea"/><text x="40" y="218.6" font-size="15" text-anchor="end">0.2</text><path d="M48,169.1H368" stroke="#e3e7ea"/><text x="40" y="174.1" font-size="15" text-anchor="end">0.4</text><path d="M48,124.7H368" stroke="#e3e7ea"/><text x="40" y="129.7" font-size="15" text-anchor="end">0.6</text><path d="M48,80.2H368" stroke="#e3e7ea"/><text x="40" y="85.2" font-size="15" text-anchor="end">0.8</text><rect x="290.4" y="58" width="9.7" height="200.0" fill="#f0c9a0" opacity=".7"/><text x="284.4" y="71" font-size="15" text-anchor="end">push</text><text x="305.0" y="71" font-size="15" style="fill:#8a1c2c">unstable</text><path d="M48.0,80.2L52.8,85.3L57.7,85.6L62.5,86.9L67.4,93.3L72.2,107.1L77.1,127.6L81.9,152.4L86.8,179.6L91.6,206.4L96.5,231.1L101.3,247.1L106.2,235.3L111.0,219.1L115.9,205.8L120.7,195.8L125.6,189.3L130.4,186.2L135.3,186.2L140.1,188.2L145.0,191.8L149.8,196.4L154.7,201.8L159.5,207.3L164.4,213.1L169.2,218.4L174.1,223.6L178.9,228.7L183.8,233.3L188.6,237.3L193.5,240.7L198.3,243.3L203.2,245.6L208.0,247.6L212.8,249.3L217.7,250.9L222.5,252.0L227.4,252.9L232.2,253.6L237.1,254.0L241.9,254.4L246.8,254.9L251.6,254.9L256.5,255.1L261.3,255.3L266.2,255.3L271.0,255.6L275.9,255.6L280.7,255.8L285.6,255.6L290.4,255.6L295.3,236.9L300.1,222.9L305.0,197.6L309.8,177.6L314.7,169.6L319.5,158.9L324.4,158.0L329.2,172.4L334.1,185.6L338.9,201.3L343.8,217.6L348.6,230.7L353.5,249.3L358.3,244.2L363.2,232.9L368.0,223.3" fill="none" stroke="#1f6a94" stroke-width="2.2" stroke-linejoin="round"/><path d="M48.0,80.2L52.8,98.2L57.7,114.4L62.5,133.8L67.4,156.7L72.2,179.1L77.1,198.4L81.9,213.3L86.8,223.6L91.6,230.4L96.5,235.3L101.3,238.4L106.2,239.8L111.0,239.8L115.9,239.1L120.7,238.2L125.6,237.8L130.4,237.3L135.3,236.7L140.1,236.2L145.0,235.6L149.8,234.9L154.7,234.4L159.5,234.0L164.4,234.2L169.2,234.9L174.1,236.2L178.9,238.0L183.8,240.7L188.6,243.6L193.5,246.7L198.3,249.6L203.2,251.8L208.0,252.4L212.8,251.8L217.7,250.4L222.5,248.9L227.4,247.8L232.2,247.1L237.1,246.9L241.9,246.9L246.8,247.1L251.6,247.6L256.5,248.2L261.3,248.9L266.2,249.8L271.0,250.9L275.9,251.8L280.7,252.4L285.6,252.7L290.4,255.6" fill="none" stroke="#8a1c2c" stroke-width="2.2" stroke-linejoin="round"/><path d="M48.0,80.2L52.8,97.1L57.7,112.4L62.5,131.8L67.4,155.3L72.2,180.2L77.1,202.9L81.9,220.2L86.8,229.8L91.6,231.3L96.5,228.4L101.3,225.3L106.2,223.8L111.0,223.8L115.9,224.4L120.7,226.0L125.6,227.8L130.4,230.0L135.3,232.4L140.1,234.4L145.0,236.9L149.8,238.9L154.7,240.9L159.5,242.4L164.4,243.8L169.2,244.9L174.1,246.0L178.9,247.1L183.8,248.0L188.6,249.1L193.5,250.0L198.3,250.7L203.2,251.3L208.0,251.8L212.8,252.0L217.7,252.0L222.5,252.0L227.4,252.2L232.2,252.4L237.1,252.7L241.9,252.9L246.8,253.1L251.6,253.6L256.5,253.8L261.3,254.4L266.2,254.7L271.0,254.7L275.9,254.2L280.7,253.3L285.6,252.7L290.4,252.9L295.3,236.2L300.1,229.8L305.0,206.9L309.8,200.2L314.7,204.0L319.5,213.1L324.4,222.7L329.2,227.6L334.1,241.3L338.9,245.1L343.8,255.3L348.6,254.4L353.5,250.4L358.3,247.1L363.2,244.0L368.0,239.6" fill="none" stroke="#1b1d20" stroke-width="2.8" stroke-linejoin="round"/><path d="M290.4,255.6L301.9,58" fill="none" stroke="#8a1c2c" stroke-width="2.2" stroke-dasharray="5 4"/><text x="14" y="13" font-size="15">distance from the path (m)</text><path d="M14,33h22" stroke="#1f6a94" stroke-width="2.6"/><text x="42" y="38" font-size="15">Contr. 0</text><path d="M111,33h22" stroke="#8a1c2c" stroke-width="2.6"/><text x="139" y="38" font-size="15">Contr. 1</text><path d="M208,33h22" stroke="#1b1d20" stroke-width="3.4"/><text x="236" y="38" font-size="15">learned switching</text><rect x="48.0" y="288" width="10.7" height="16" fill="#8a1c2c"/><rect x="58.7" y="288" width="13.5" height="16" fill="#1f6a94"/><rect x="72.2" y="288" width="3.0" height="16" fill="#8a1c2c"/><rect x="75.2" y="288" width="10.1" height="16" fill="#1f6a94"/><rect x="85.3" y="288" width="33.0" height="16" fill="#8a1c2c"/><rect x="118.3" y="288" width="6.3" height="16" fill="#1f6a94"/><rect x="124.6" y="288" width="12.1" height="16" fill="#8a1c2c"/><rect x="136.7" y="288" width="6.3" height="16" fill="#1f6a94"/><rect x="143.0" y="288" width="53.8" height="16" fill="#8a1c2c"/><rect x="196.8" y="288" width="2.5" height="16" fill="#1f6a94"/><rect x="199.3" y="288" width="2.4" height="16" fill="#8a1c2c"/><rect x="201.7" y="288" width="2.4" height="16" fill="#1f6a94"/><rect x="204.1" y="288" width="3.9" height="16" fill="#8a1c2c"/><rect x="208.0" y="288" width="4.8" height="16" fill="#1f6a94"/><rect x="212.8" y="288" width="13.1" height="16" fill="#8a1c2c"/><rect x="225.9" y="288" width="2.5" height="16" fill="#1f6a94"/><rect x="228.4" y="288" width="25.7" height="16" fill="#8a1c2c"/><rect x="254.1" y="288" width="4.3" height="16" fill="#1f6a94"/><rect x="258.4" y="288" width="5.8" height="16" fill="#8a1c2c"/><rect x="264.2" y="288" width="10.7" height="16" fill="#1f6a94"/><rect x="274.9" y="288" width="93.1" height="16" fill="#8a1c2c"/><text x="48.0" y="278.0" font-size="15" text-anchor="middle">0</text><text x="96.5" y="278.0" font-size="15" text-anchor="middle">1</text><text x="145.0" y="278.0" font-size="15" text-anchor="middle">2</text><text x="193.5" y="278.0" font-size="15" text-anchor="middle">3</text><text x="241.9" y="278.0" font-size="15" text-anchor="middle">4</text><text x="290.4" y="278.0" font-size="15" text-anchor="middle">5</text><text x="338.9" y="278.0" font-size="15" text-anchor="middle">6 s</text><text x="48" y="322" font-size="15">in use: <tspan style="fill:#1f6a94">Controller 0</tspan>, <tspan style="fill:#8a1c2c">Controller 1</tspan></text></svg><figcaption>Distance from the path in the same three flights. The drone starts on the ground, 0.8 m below the path. The policy uses Controller 1 about 80% of the time.</figcaption></figure>
+<div class="grid c2 small"><figure><svg viewBox="0 0 400 190" role="img" aria-label="Spread of the tracking error over 1,000 random pushes. Controller 0 is around 0.77 metres. The learned switching is around 0.51 metres."><path d="M65.8,14V146" stroke="#e3e7ea"/><text x="65.8" y="166" font-size="15" text-anchor="middle">0.5</text><path d="M157.2,14V146" stroke="#e3e7ea"/><text x="157.2" y="166" font-size="15" text-anchor="middle">0.6</text><path d="M248.7,14V146" stroke="#e3e7ea"/><text x="248.7" y="166" font-size="15" text-anchor="middle">0.7</text><path d="M340.3,14V146" stroke="#e3e7ea"/><text x="340.3" y="166" font-size="15" text-anchor="middle">0.8 m</text><path d="M283.5,44H345.7M283.5,36V52M345.7,36V52" stroke="#1f6a94" stroke-width="1.6"/><rect x="301.8" y="30" width="16.5" height="28" fill="#d5e5ee" stroke="#1f6a94" stroke-width="1.6"/><path d="M312.8,30V58" stroke="#1f6a94" stroke-width="2.6"/><text x="273.5" y="49" font-size="16" text-anchor="end" style="fill:#1f6a94">Controller 0, 0.77 m</text><path d="M63.9,108H112.4M63.9,100V116M112.4,100V116" stroke="#1b1d20" stroke-width="1.6"/><rect x="71.2" y="94" width="11.0" height="28" fill="#dfe2e5" stroke="#1b1d20" stroke-width="1.6"/><path d="M76.7,94V122" stroke="#1b1d20" stroke-width="2.6"/><text x="122.4" y="113" font-size="16" text-anchor="start" style="fill:#1b1d20">switching, 0.51 m</text></svg><figcaption><b>1,000 random pushes.</b> Each push is 10 N for 0.2 seconds, at a random time and in a random direction. The typical error fell from 0.77 m to 0.51 m.</figcaption></figure>
+<figure><svg viewBox="0 0 400 190" role="img" aria-label="Tracking error for three drone weights. 1.75 kg: 0.69 and 0.48 metres. 2 kg: 0.73 and 0.50 metres. 4 kg: 1.18 and 0.67 metres."><text x="0" y="35" font-size="16">1.75 kg</text><rect x="66" y="8" width="154.4" height="17" fill="#1f6a94"/><text x="227.4" y="22" font-size="15" style="fill:#1f6a94">0.69</text><rect x="66" y="29" width="107.8" height="17" fill="#1b1d20"/><text x="180.8" y="43" font-size="15" style="fill:#1b1d20">0.48</text><text x="0" y="93" font-size="16">2 kg</text><rect x="66" y="66" width="164.9" height="17" fill="#1f6a94"/><text x="237.9" y="80" font-size="15" style="fill:#1f6a94">0.73</text><rect x="66" y="87" width="111.8" height="17" fill="#1b1d20"/><text x="184.8" y="101" font-size="15" style="fill:#1b1d20">0.50</text><text x="0" y="151" font-size="16">4 kg</text><rect x="66" y="124" width="264.6" height="17" fill="#1f6a94"/><text x="337.6" y="138" font-size="15" style="fill:#1f6a94">1.18</text><rect x="66" y="145" width="151.0" height="17" fill="#1b1d20"/><text x="224.0" y="159" font-size="15" style="fill:#1b1d20">0.67</text><text x="66" y="186" font-size="15"><tspan style="fill:#1f6a94">Controller 0</tspan>, <tspan style="fill:#1b1d20" font-weight="600">switching</tspan>, error in m</text></svg><figcaption><b>Other weights.</b> The policy trained with a 2 kg drone. With twice that weight, its error is 43% lower than with Controller 0.</figcaption></figure></div>
+<p class="note">The policy was also more accurate in four tests with lasting wind, from a steady push to one that keeps changing direction. All tests are in simulation.</p>
+</section>
+<section id="how"><h2>How it works</h2>
+<ul class="steps">
+<li><b>Two controllers</b><span>Controller 0 is tuned to follow the path. Controller 1 reacts about three times more strongly and is tuned to resist disturbances. On its own, it can become unstable after a sudden push.</span></li>
+<li><b>What the policy reads</b><span>The drone's position, the position it should have, and the difference between them. It gets no wind measurements.</span></li>
+<li><b>What it decides</b><span>Every 0.01 seconds, it picks one of the two controllers.</span></li>
+<li><b>How it learns</b><span>It trains with PPO, a reinforcement learning method, for 60 million simulation steps. The reward is high near the path. In training, each flight has one 15 N push in a random direction, or none.</span></li>
+<li><b>The network</b><span>Four layers with 64 neurons each.</span></li>
+</ul>
+</section>
+<section id="about"><h2>About this project</h2>
+<p>I did this work at UNC Charlotte with Andrew Willis, Artur Wolek and Dipankar Maity. It appeared at the 2025 International Conference on Unmanned Aircraft Systems. The paper also gives conditions under which the switching is stable. The work was supported by the U.S. Army Small Business Innovation Research Program Office and the Army Research Office.</p>
+<p>The two controllers follow <a href="https://github.com/fdcl-gwu/uav_geometric_control">code</a> from the Flight Dynamics and Control Lab at George Washington University. The PPO training code is adapted from Oregon State University's <a href="https://github.com/osudrl/RSS-2020-learning-memory-based-control">RSS 2020 repository</a> by <a href="https://arxiv.org/abs/2006.02402">Siekmann et al., 2020</a>.</p>
+</section>
+<footer><ul><li><a href="https://escholarship.org/uc/item/834748zd">Paper</a></li><li><a href="https://github.com/ibrahim-albool/precision_wind_project">Code on GitHub</a></li><li><a href="../">All my work</a></li><li><a href="mailto:ialbool@uci.edu">Email</a></li></ul></footer>
+</main>
+</div>
+<script>
+const az=-.42,el=.86,SC=124,ca=Math.cos(az),sa=Math.sin(az),se=Math.sin(el),ce=Math.cos(el);
+const pr=p=>{const u=p[0]*ca-p[1]*sa,v=p[0]*sa+p[1]*ca;return[227+u*SC,222-(v*se+p[2]*ce)*SC*.86]};
+const ref=t=>[Math.sin(t),Math.sin(2*t),1-.2*Math.cos(2*t)];
+const D={"c0":{"d":[[0.0,0.0,-0.8],[-0.092,-0.162,-0.754],[-0.174,-0.302,-0.693],[-0.237,-0.401,-0.613],[-0.274,-0.452,-0.519],[-0.286,-0.456,-0.414],[-0.271,-0.419,-0.309],[-0.235,-0.35,-0.218],[-0.188,-0.259,-0.148],[-0.137,-0.161,-0.096],[-0.084,-0.065,-0.057],[-0.034,0.023,-0.028],[0.014,0.101,-0.008],[0.058,0.166,0.003],[0.097,0.214,0.007],[0.129,0.248,0.008],[0.153,0.269,0.007],[0.165,0.277,0.006],[0.17,0.274,0.005],[0.169,0.264,0.003],[0.164,0.249,0.002],[0.155,0.229,0.002],[0.144,0.208,0.002],[0.132,0.186,0.003],[0.118,0.164,0.003],[0.103,0.145,0.004],[0.09,0.126,0.005],[0.077,0.107,0.006],[0.065,0.089,0.008],[0.055,0.074,0.009],[0.046,0.062,0.01],[0.04,0.052,0.01],[0.034,0.043,0.01],[0.029,0.035,0.01],[0.024,0.028,0.01],[0.021,0.022,0.01],[0.019,0.016,0.01],[0.018,0.012,0.009],[0.016,0.008,0.008],[0.015,0.004,0.008],[0.014,0.002,0.007],[0.013,-0.0,0.006],[0.012,-0.002,0.006],[0.012,-0.002,0.005],[0.011,-0.002,0.005],[0.011,-0.002,0.004],[0.01,-0.001,0.004],[0.01,0.001,0.003],[0.01,0.003,0.003],[0.009,0.005,0.003],[0.007,0.008,0.003],[0.094,0.01,0.003],[0.157,0.018,0.004],[0.271,0.019,0.01],[0.361,0.023,0.023],[0.396,0.028,0.038],[0.442,0.033,0.048],[0.443,0.038,0.071],[0.375,0.041,0.076],[0.315,0.041,0.074],[0.243,0.039,0.069],[0.169,0.034,0.059],[0.11,0.028,0.045],[0.006,0.022,0.032],[-0.058,0.012,0.019],[-0.113,0.005,0.009],[-0.155,0.0,-0.016]]},"sw":{"d":[[0.0,0.0,-0.8],[-0.071,-0.133,-0.708],[-0.121,-0.223,-0.604],[-0.141,-0.252,-0.489],[-0.136,-0.232,-0.375],[-0.116,-0.179,-0.277],[-0.092,-0.109,-0.203],[-0.07,-0.036,-0.151],[-0.048,0.027,-0.114],[-0.029,0.076,-0.088],[-0.014,0.111,-0.072],[0.0,0.132,-0.064],[0.012,0.141,-0.06],[0.023,0.14,-0.06],[0.032,0.134,-0.062],[0.038,0.124,-0.063],[0.042,0.113,-0.062],[0.045,0.101,-0.06],[0.046,0.089,-0.057],[0.047,0.078,-0.052],[0.047,0.069,-0.046],[0.047,0.059,-0.041],[0.045,0.05,-0.037],[0.044,0.042,-0.035],[0.042,0.035,-0.034],[0.04,0.028,-0.032],[0.038,0.023,-0.031],[0.037,0.017,-0.028],[0.035,0.012,-0.025],[0.033,0.007,-0.021],[0.031,0.002,-0.018],[0.029,-0.003,-0.015],[0.027,-0.007,-0.01],[0.025,-0.011,-0.004],[0.023,-0.014,-0.0],[0.021,-0.017,0.002],[0.019,-0.019,0.001],[0.017,-0.02,-0.002],[0.015,-0.02,-0.005],[0.013,-0.018,-0.008],[0.012,-0.017,-0.01],[0.011,-0.015,-0.011],[0.01,-0.013,-0.012],[0.01,-0.011,-0.011],[0.011,-0.01,-0.008],[0.012,-0.008,-0.004],[0.014,-0.006,0.002],[0.015,-0.004,0.007],[0.017,-0.001,0.011],[0.019,0.001,0.014],[0.019,0.012,0.005],[0.097,0.012,0.003],[0.125,0.015,0.008],[0.226,0.02,0.032],[0.252,0.024,0.059],[0.231,0.026,0.072],[0.189,0.022,0.066],[0.151,0.011,0.048],[0.13,0.009,0.039],[0.073,0.005,0.015],[0.058,-0.003,0.006],[0.011,-0.006,-0.002],[-0.011,-0.008,-0.009],[-0.029,-0.012,-0.014],[-0.045,-0.013,-0.017],[-0.058,-0.014,-0.019],[-0.079,-0.015,-0.021]],"c":[[0,1],[0.22,0],[0.5,1],[0.56,0],[0.77,1],[1.45,0],[1.58,1],[1.83,0],[1.96,1],[3.07,0],[3.12,1],[3.17,0],[3.22,1],[3.3,0],[3.4,1],[3.67,0],[3.72,1],[4.25,0],[4.34,1],[4.46,0],[4.68,1]]},"c1":{"d":[[0.0,0.0,-0.8],[-0.071,-0.134,-0.702],[-0.118,-0.223,-0.595],[-0.134,-0.248,-0.482],[-0.123,-0.225,-0.377],[-0.099,-0.176,-0.292],[-0.073,-0.118,-0.229],[-0.048,-0.065,-0.184],[-0.028,-0.026,-0.15],[-0.011,0.001,-0.123],[0.002,0.02,-0.1],[0.013,0.034,-0.08],[0.021,0.047,-0.064],[0.026,0.06,-0.05],[0.031,0.069,-0.039],[0.034,0.076,-0.031],[0.036,0.081,-0.022],[0.037,0.085,-0.014],[0.037,0.088,-0.005],[0.037,0.091,0.004],[0.036,0.093,0.013],[0.035,0.095,0.021],[0.034,0.096,0.029],[0.033,0.096,0.036],[0.032,0.094,0.041],[0.03,0.09,0.043],[0.029,0.083,0.043],[0.028,0.075,0.041],[0.027,0.064,0.037],[0.026,0.051,0.03],[0.025,0.038,0.023],[0.025,0.026,0.014],[0.024,0.015,0.003],[0.023,0.004,-0.007],[0.023,-0.005,-0.016],[0.022,-0.012,-0.023],[0.021,-0.018,-0.03],[0.02,-0.022,-0.034],[0.019,-0.025,-0.038],[0.018,-0.026,-0.039],[0.017,-0.025,-0.04],[0.016,-0.024,-0.039],[0.015,-0.022,-0.039],[0.013,-0.019,-0.037],[0.012,-0.015,-0.036],[0.01,-0.011,-0.033],[0.009,-0.006,-0.03],[0.008,-0.0,-0.027],[0.007,0.006,-0.024],[0.006,0.011,-0.021],[0.004,0.01,-0.003]]}},OX='#8a1c2c',BL='#1f6a94',INK='#1b1d20',T1=6.6,HOLD=2.6,PER=T1+HOLD,PU=5,PV=5.2;
+const f1=v=>v.toFixed(1),P=p=>f1(p[0])+','+f1(p[1]),ln=q=>'M'+q.map(P).join('L');
+const at=(A,t)=>{const u=Math.min(A.length-1,t*10),i=Math.min(A.length-2,Math.floor(u)),k=u-i;const q=j=>A[Math.max(0,Math.min(A.length-1,j))],sharp=i===50||i===49,R=ref(t);return R.map((v,n)=>{const a=q(i)[n],b=q(i+1)[n];if(sharp)return v+a+(b-a)*k;const m0=(b-q(i-1)[n])/2,m1=(q(i+2)[n]-a)/2,k2=k*k,k3=k2*k;return v+(2*k3-3*k2+1)*a+(k3-2*k2+k)*m0+(-2*k3+3*k2)*b+(k3-k2)*m1})};
+const LOOP=ln([...Array(127).keys()].map(i=>pr(ref(i*.05))))+'Z';
+const drone=(c,s,col,op)=>{let o=`<g transform="translate(${P(c)}) scale(1.55)" opacity="${op}">`;for(const[x,y]of[[-15,-7],[15,-7],[-15,7],[15,7]])o+=`<path d="M0,0L${x},${y}" stroke="${INK}" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="${x}" cy="${y-2}" rx="${f1(8.5)}" ry="4" fill="#fff" fill-opacity=".85" stroke="${INK}" stroke-width="1.3"/><path d="M${f1(x-8*Math.cos(s*31+x))},${f1(y-2-3.6*Math.sin(s*31+x))}L${f1(x+8*Math.cos(s*31+x))},${f1(y-2+3.6*Math.sin(s*31+x))}" stroke="${INK}" stroke-width="1.2"/>`;return o+`<ellipse cx="0" cy="-1" rx="6.5" ry="4.5" fill="${col}" stroke="#fff" stroke-width="1"/></g>`};
+const ctl=(k,t)=>{if(k!=='sw')return k==='c1'?1:0;let c=1;for(const[a,b]of D.sw.c)if(t>=a)c=b;return c};
+function draw(s){document.querySelectorAll('svg.fl').forEach(g=>{const k=g.dataset.k,A=D[k].d,dead=k==='c1',t=Math.min(s,dead?PU:T1);
+ let o=`<path d="${LOOP}" fill="none" stroke="#aeb7be" stroke-width="3"/>`;
+ let seg=[],c0=null;const flush=()=>{if(seg.length>1)o+=`<path d="${ln(seg)}" fill="none" stroke="${c0?OX:BL}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>`};
+ for(let u=0;u<=t+1e-6;u+=.05){const c=ctl(k,u),p=pr(at(A,u));if(c!==c0){if(seg.length){seg.push(p);flush()}seg=[p];c0=c}else seg.push(p)}seg.push(pr(at(A,t)));flush();
+ const a=pr(at(A,0));o+=`<circle cx="${f1(a[0])}" cy="${f1(a[1])}" r="4.5" fill="#fff" stroke="${INK}" stroke-width="1.8"/>`+(k==='c0'&&(s<3||s>=T1-.01)?`<text x="${f1(a[0]-11)}" y="${f1(a[1]+11)}" font-size="24" text-anchor="end">start</text>`:'');
+ if(s>=PU-.35){const q=pr(at(A,PU)),d=pr([at(A,PU)[0]-1,at(A,PU)[1],at(A,PU)[2]]),n=Math.hypot(q[0]-d[0],q[1]-d[1]),ux=(q[0]-d[0])/n,uy=(q[1]-d[1])/n,on=s<PV+.25;
+  for(const w of[-13,0,13]){const e=[q[0]-ux*34-uy*w,q[1]-uy*34+ux*w],b=[e[0]-ux*32,e[1]-uy*32];o+=`<path d="M${P(b)}L${P(e)}M${f1(e[0]-ux*8-uy*5)},${f1(e[1]-uy*8+ux*5)}L${P(e)}L${f1(e[0]-ux*8+uy*5)},${f1(e[1]-uy*8-ux*5)}" fill="none" stroke="#d9822b" stroke-width="${on?3.2:2}" opacity="${on?1:.6}" stroke-linecap="round"/>`}
+  o+=`<text x="${f1(q[0]-ux*62)}" y="${f1(q[1]-uy*62-26)}" font-size="24" text-anchor="middle" style="fill:#a85a10">push</text>`}
+ const c=pr(at(A,t));
+ if(dead&&s>PU){const z=Math.min(1,(s-PU)/.24);if(z<1)o+=drone([c[0]+z*z*80,c[1]-z*z*30],s,OX,1-z*.6);else o+=`<path d="M${f1(c[0]-9)},${f1(c[1]-9)}l18,18m0,-18l-18,18" stroke="${OX}" stroke-width="4" stroke-linecap="round"/><text x="${f1(c[0]+18)}" y="${f1(c[1]+34)}" font-size="24" font-weight="600" style="fill:${OX}">unstable</text>`}
+ else{const r=pr(ref(t));o+=`<path d="M${P(r)}L${P(c)}" stroke="${INK}" stroke-width="2" stroke-dasharray="4 4"/><circle cx="${f1(r[0])}" cy="${f1(r[1])}" r="5.5" fill="#fff" stroke="#7b858d" stroke-width="2.4"/>`+drone(c,s,ctl(k,t)?OX:BL,1)}
+ g.innerHTML=o})}
+window.seek=s=>{window.held=1;draw(s)};window.PER=PER;draw(PER);
+const b=document.getElementById('motion');let on=true,clock=0,prev=0;
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)b.hidden=true;else{
+ b.onclick=()=>{on=!on;b.textContent=on?'Pause the figure':'Play the figure';b.setAttribute('aria-pressed',String(!on))};
+ const loop=n=>{requestAnimationFrame(loop);const d=Math.min(.1,(n-prev)/1000);prev=n;if(!on||window.held)return;clock=(clock+d)%PER;draw(clock)};requestAnimationFrame(loop)}
+/* when this page is shown inside another site, open outside links in a new tab */
+if(window.top!==window.self)document.querySelectorAll('a[href^="http"],a[href$=".pdf"]').forEach(a=>{a.target='_blank';a.rel='noopener'});
+</script>
+</body>
+</html>
