@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drive-by-wire car | Ibrahim Albool</title>
+<meta name="description" content="Steering, braking and throttle control that let an AI drive a 2017 Kia Soul. Shown at CES 2018.">
+<link rel="canonical" href="https://ibrahim-albool.github.io/drive-by-wire-car/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%238a1c2c'/%3E%3Cpath d='M6 22C11 22 11 8 16 8s5 14 10 14' fill='none' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta property="og:title" content="Letting a computer drive a real car">
+<meta property="og:description" content="Steering, braking and throttle control that let an AI drive a 2017 Kia Soul. Shown at CES 2018.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ibrahim-albool.github.io/drive-by-wire-car/">
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;overflow-wrap:break-word}
+h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+svg{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+cite{font-style:normal}
+.skip{position:absolute;left:-999px;top:0;background:#fff;color:#000;padding:12px;z-index:9}
+.skip:focus{left:8px;top:8px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+:root{--ox:#8a1c2c;--focus:#8a1c2c}
+body{background:#fff;color:#111;font:18px/1.55 "STIX Two Text","STIX Two","Times New Roman",Times,serif;font-kerning:normal;text-rendering:optimizeLegibility}
+.page{max-width:1280px;margin:0 auto}
+.side{position:fixed;top:0;bottom:0;width:296px;padding:48px 32px 24px 40px;overflow-y:auto;border-right:1px solid #111}
+.side .name{font-size:34px;line-height:1.12;font-weight:600;letter-spacing:-.005em}
+.side .name a{text-decoration:none;display:inline-block;min-height:44px}
+.role{margin-top:14px;font-size:17px;line-height:1.45}
+.side nav{margin-top:22px;border-top:1px solid #bbb;padding-top:8px}
+.side .links{margin-top:8px;border-top:1px solid #bbb;padding-top:8px}
+.side li a,.more{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+.side nav a{text-decoration:none}.side nav a:hover{text-decoration:underline}
+a{color:var(--ox)}
+.side .name a,.side nav a{color:#111}
+.side .links{display:flex;flex-direction:column;align-items:flex-start}
+main{margin-left:296px;padding:48px 48px 0 56px}
+h1{font-size:clamp(30px,3.1vw,38px);line-height:1.2;font-weight:500;max-width:22em;letter-spacing:-.005em;text-wrap:balance}
+.support{margin-top:14px;max-width:62ch}
+.tall{margin:32px 0 8px;max-width:880px}
+.tall svg{width:100%;height:auto}
+.tall .fn{display:none}
+svg text{font-family:"STIX Two Text","Times New Roman",serif;fill:#111}
+figcaption{font-size:15px;line-height:1.45;color:#333}
+.sub+.sub{margin-top:36px}
+.sub p{margin-top:10px;font-size:16px;line-height:1.4;text-align:center;text-wrap:balance}
+.tall figcaption{margin-top:24px;max-width:70ch}
+section{margin-top:56px;scroll-margin-top:24px}
+h2{font-size:26px;font-weight:600;line-height:1.25;border-bottom:1px solid #111;padding-bottom:6px;margin-bottom:20px}
+h3{font-size:19px;font-weight:700;line-height:1.35;margin-bottom:4px}
+.entry{display:grid;grid-template-columns:minmax(0,1fr) 252px;gap:16px 36px;margin-bottom:28px}
+.entry p+p,.entry p{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.entry p+p{text-indent:1.5em}
+.entry p:has(.more){text-indent:0;text-align:left}
+.paper{margin-bottom:64px}
+.paper>p{max-width:70ch}.paper>p+p{margin-top:.4em}.lk{margin-top:0}
+.paper figure{margin-top:14px}
+.lk{display:flex;flex-wrap:wrap;column-gap:24px}
+.facts{margin:14px 0 4px;max-width:860px;border-top:1px solid #ccc}
+.facts div{display:grid;grid-template-columns:150px minmax(0,1fr);column-gap:24px;padding:9px 0;border-bottom:1px solid #ccc}
+.facts dt{font-weight:600}.facts dd{margin:0;max-width:66ch}
+.bench{border-collapse:collapse;width:100%;margin:16px 0 14px;font-size:17px;line-height:1.4;border-top:1.5px solid #111;border-bottom:1.5px solid #111}
+.bench th{text-align:left;font-weight:600;border-bottom:1px solid #111;padding:7px 16px 7px 0}
+.bench td{padding:7px 16px 7px 0;vertical-align:top}.bench tr>*:last-child{padding-right:0}
+.bench .c2{white-space:nowrap}
+.res{margin-top:.5em}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}
+.duo .sub+.sub{margin-top:0}
+.an{width:100%;height:auto;aspect-ratio:420/300}.bots .an{aspect-ratio:420/280}
+.paper figcaption{margin-top:14px;color:#555}
+.bots{row-gap:44px}.bots h3{margin-top:12px}
+#motion{font:inherit;font-size:16px;color:var(--ox);background:none;border:0;border-bottom:1px solid;padding:0;margin:0 0 24px;min-height:44px;cursor:pointer}
+.margin svg{width:100%;height:auto;max-width:320px}
+.margin svg text{font-size:17px}.margin svg text.num{font-size:24px}
+.margin figcaption{margin-top:6px}
+.pubs li,.jobs li{max-width:70ch}
+.entry.bot p{text-indent:0}
+.bot .margin svg{max-width:200px}
+.pubs li{margin-bottom:12px;padding-left:2em;text-indent:-2em}
+.ttl a{padding:13px 0}
+.ttl cite{font-style:italic}.ttl a{font-style:italic}
+.jobs li{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;margin-bottom:14px}
+.jobs h3{margin:0;grid-column:1}.jobs .role{grid-column:1;margin:0;font-size:18px;font-style:italic}
+.jobs .yr{grid-column:2;grid-row:1;font-variant-numeric:tabular-nums}
+footer{margin-top:56px;border-top:1px solid #111;padding:20px 0 48px}
+footer h2{border:0;margin:0}
+footer ul{display:flex;flex-wrap:wrap;column-gap:24px}
+footer a{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+@media (max-width:1179px){
+ .entry{grid-template-columns:minmax(0,1fr)}
+ .tall .fw{display:none}.tall .fn{display:block;max-width:500px;margin:0 auto}
+}
+@media (max-width:860px){
+ .side{position:static;width:auto;border:0;padding:16px 20px 0;overflow:visible}
+ .side .name{font-size:28px}
+ .role{margin-top:4px;font-size:16px}
+ .side nav{margin-top:8px;padding-top:0;border-top:1px solid #111;border-bottom:1px solid #111}
+ .side nav ul{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;column-gap:4px;font-size:16px}
+ .side .links{flex-direction:row;flex-wrap:wrap;column-gap:4px;justify-content:space-between;font-size:16px;border:0;padding:0;margin-top:4px}
+ main{margin:0;padding:12px 20px 0}
+ h1{font-size:28px}
+ .entry p+p,.entry p{text-align:left}
+ .duo{grid-template-columns:minmax(0,1fr)}
+ .facts div{grid-template-columns:minmax(0,1fr);row-gap:2px}
+ .bench,.bench tbody{display:block}.bench thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .bench tr{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;padding:9px 0;border-bottom:1px solid #ccc}.bench tr:last-child{border:0}
+ .bench td{padding:0}.bench .c0{font-weight:600;order:1}.bench .c2{order:2;color:var(--ox);font-weight:600}.bench .c1{order:3;grid-column:1/-1;color:#444}.bench .c3{order:4;grid-column:1/-1}
+ .an{width:calc(100% + 24px);max-width:none;margin-left:-12px}
+}
+
+@media (min-width:861px) and (max-height:840px) and (pointer:fine){.side{padding-top:30px;padding-bottom:12px}.side .name{font-size:30px}.side .name a{min-height:0}.role{margin-top:10px;font-size:16px;line-height:1.4}.side nav{margin-top:14px;padding-top:6px}.side .links{margin-top:6px;padding-top:6px}.side li a{min-height:29px}}
+
+video,img{display:block;width:100%;height:auto}
+main p{max-width:68ch}main p+p{margin-top:.7em}
+.top{display:flex;flex-wrap:wrap;column-gap:28px;margin-top:10px}
+.grid{display:grid;gap:24px 32px;margin:24px 0 0;max-width:880px}.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.wide{margin:24px 0 0;max-width:880px}
+.grid figcaption,.wide figcaption{margin-top:8px;max-width:70ch}
+.wide svg,.grid svg{width:100%;height:auto}
+h3{margin-top:32px}h2+h3{margin-top:0}
+.steps{list-style:none;margin-top:28px;max-width:860px;border-top:1px solid #ccc}
+.steps li{display:grid;grid-template-columns:200px minmax(0,1fr);column-gap:24px;padding:10px 0;border-bottom:1px solid #ccc}
+.steps b{font-weight:600}
+.cred li{max-width:68ch;margin-top:14px}
+#motion{margin:12px 0 0}
+@media (max-width:860px){.side nav ul{grid-template-columns:repeat(3,auto)}.top{display:none}.steps li{grid-template-columns:minmax(0,1fr)}.grid{gap:20px 16px}}
+.vid{display:block;width:100%;aspect-ratio:16/9;border:1px solid #c9d3dc;background:#111}.anim{max-width:600px}.ph{display:none!important}.mid{align-items:center}
+@media (max-width:620px){.dk{display:none!important}.ph{display:block!important}.c2.st{grid-template-columns:minmax(0,1fr)}}.first{margin-top:28px}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="page">
+<header class="side">
+<p class="name"><a href="../">Ibrahim Albool</a></p>
+<p class="role">Drive-by-wire car. Imagry, 2017 to 2018.</p>
+<nav aria-label="Sections"><ul><li><a href="#built">What I built</a></li><li><a href="#how">How it works</a></li><li><a href="#about">About</a></li></ul></nav>
+<ul class="links"><li><a href="#video">Video</a></li><li><a href="../">All my work</a></li></ul>
+</header>
+<main id="main">
+<h1>Letting a computer drive a real car</h1>
+<p class="support">At Imagry, I built the steering, braking and throttle control that let the company's AI drive a 2017 Kia Soul. The car was shown driving autonomously at CES 2018.</p>
+<p class="top"><a class="more" href="#video">Video</a></p>
+<section id="video" class="first"><figure class="wide"><iframe class="vid" src="https://player.vimeo.com/video/249956933?dnt=1" title="Imagry CES 2018 demo video" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe><figcaption>Imagry's demo video from CES 2018. The video is on Imagry's Vimeo page.</figcaption></figure></section>
+<section id="built"><h2>What I built</h2>
+<dl class="facts"><div><dt>Steering</dt><dd>The AI asks for a steering angle. The base system only accepts a torque. I built the controller in between.</dd></div><div><dt>Brake and throttle</dt><dd>The electronics that let a computer brake and accelerate the car.</dd></div><div><dt>Tougher electronics</dt><dd>I changed the circuits of the open-source base system so they hold up inside a real car.</dd></div><div><dt>Cruise control</dt><dd>The same system lets software hold a set speed.</dd></div></dl>
+<figure class="wide anim"><svg class="an" data-fig="car" viewBox="0 0 420 280" role="img" aria-label="A computer in the back of a car sends signals to the steering wheel, the brake and the throttle. The car stops at a red light and drives on."></svg><figcaption>The computer sends its commands to the steering, the brake and the throttle. Illustration.</figcaption></figure>
+<button id="motion" type="button" aria-pressed="false" hidden>Pause the figures</button>
+</section>
+<section id="how"><h2>How the steering works</h2>
+<figure class="wide"><svg class="dk" viewBox="0 0 760 168" role="img" aria-label="The AI driver sends an angle to my controller. My controller sends a torque to the control board, which moves the steering. The measured angle goes back to my controller every 0.01 seconds."><rect x="1.0" y="24" width="142" height="62" fill="#fff" stroke="#3f566b" stroke-width="1.4"/><text x="72.0" y="51" font-size="16" font-weight="600" text-anchor="middle">AI driver</text><text x="72.0" y="72" font-size="15" text-anchor="middle" style="fill:#333">Imagry's software</text><path d="M143.0,55H207.0M199.0,51.0L207.0,55.0L199.0,59.0" fill="none" stroke="#1b1d20" stroke-width="1.6"/><text x="173.0" y="45" font-size="15" text-anchor="middle" style="fill:#1b1d20">angle</text><rect x="206.5" y="24" width="142" height="62" fill="#eef4f8" stroke="#1f6a94" stroke-width="2"/><text x="277.5" y="51" font-size="16" font-weight="600" text-anchor="middle">My controller</text><text x="277.5" y="72" font-size="15" text-anchor="middle" style="fill:#333">angle and speed</text><path d="M348.5,55H412.5M404.5,51.0L412.5,55.0L404.5,59.0" fill="none" stroke="#1b1d20" stroke-width="1.6"/><text x="378.5" y="45" font-size="15" text-anchor="middle" style="fill:#1b1d20">torque</text><rect x="411.9" y="24" width="142" height="62" fill="#eef4f8" stroke="#1f6a94" stroke-width="2"/><text x="482.9" y="51" font-size="16" font-weight="600" text-anchor="middle">Control board</text><text x="482.9" y="72" font-size="15" text-anchor="middle" style="fill:#333">adapted OSCC</text><path d="M553.9,55H617.9M609.9,51.0L617.9,55.0L609.9,59.0" fill="none" stroke="#1b1d20" stroke-width="1.6"/><text x="583.9" y="45" font-size="15" text-anchor="middle" style="fill:#1b1d20"></text><rect x="617.4" y="24" width="142" height="62" fill="#fff" stroke="#3f566b" stroke-width="1.4"/><text x="688.4" y="51" font-size="16" font-weight="600" text-anchor="middle">Steering</text><text x="688.4" y="72" font-size="15" text-anchor="middle" style="fill:#333">2017 Kia Soul</text><path d="M688.0,86V126H277.5V88M281.5,96.0L277.5,88.0L273.5,96.0" fill="none" stroke="#1b1d20" stroke-width="1.6"/><text x="482.7" y="146" font-size="15" text-anchor="middle" style="fill:#1b1d20">measured steering angle, every 0.01 s</text></svg><svg class="ph" viewBox="0 0 340 368" role="img" aria-label="The AI driver sends an angle to my controller. My controller sends a torque to the control board, which moves the steering. The measured angle goes back to my controller every 0.01 seconds."><rect x="1" y="2" width="190" height="58" fill="#fff" stroke="#3f566b" stroke-width="1.4"/><text x="95.0" y="27" font-size="16" font-weight="600" text-anchor="middle">AI driver</text><text x="95.0" y="47" font-size="15" text-anchor="middle" style="fill:#333">Imagry's software</text><path d="M95.0,60V104M91.0,96.0L95.0,104.0L99.0,96.0" fill="none" stroke="#1b1d20" stroke-width="1.6"/><text x="107.0" y="87.0" font-size="15">angle</text><rect x="1" y="104" width="190" height="58" fill="#eef4f8" stroke="#1f6a94" stroke-width="2"/><text x="95.0" y="129" font-size="16" font-weight="600" text-anchor="middle">My controller</text><text x="95.0" y="149" font-size="15" text-anchor="middle" style="fill:#333">angle and speed</text><path d="M95.0,162V206M91.0,198.0L95.0,206.0L99.0,198.0" fill="none" stroke="#1b1d20" stroke-width="1.6"/><text x="107.0" y="189.0" font-size="15">torque</text><rect x="1" y="206" width="190" height="58" fill="#eef4f8" stroke="#1f6a94" stroke-width="2"/><text x="95.0" y="231" font-size="16" font-weight="600" text-anchor="middle">Control board</text><text x="95.0" y="251" font-size="15" text-anchor="middle" style="fill:#333">adapted OSCC</text><path d="M95.0,264V308M91.0,300.0L95.0,308.0L99.0,300.0" fill="none" stroke="#1b1d20" stroke-width="1.6"/><text x="107.0" y="291.0" font-size="15"></text><rect x="1" y="308" width="190" height="58" fill="#fff" stroke="#3f566b" stroke-width="1.4"/><text x="95.0" y="333" font-size="16" font-weight="600" text-anchor="middle">Steering</text><text x="95.0" y="353" font-size="15" text-anchor="middle" style="fill:#333">2017 Kia Soul</text><path d="M191,337.0H216V133.0H193M201.0,137.0L193.0,133.0L201.0,129.0" fill="none" stroke="#1b1d20" stroke-width="1.6"/><text x="226" y="235.0" font-size="15">measured</text><text x="226" y="255.0" font-size="15">steering angle,</text><text x="226" y="275.0" font-size="15">every 0.01 s</text></svg></figure>
+<ul class="steps"><li><b>Model</b><span>I measured how the steering reacts and fitted a model to the data in MATLAB. The model includes friction.</span></li><li><b>The hard part</b><span>The car reports its steering angle only every 0.01 seconds. The steering moves faster than that, so a simple model misses part of the motion.</span></li><li><b>Controller</b><span>I designed a nonlinear controller that sets both the steering angle and how fast it changes.</span></li></ul>
+</section>
+<section id="about"><h2>About this project</h2>
+<p>I did this work at Imagry, where I was an electrical and control engineer from 2017 to 2018. The hardware is based on <a href="https://github.com/PolySync/oscc">Open Source Car Control (OSCC)</a> by PolySync.</p>
+</section>
+<footer><ul><li><a href="#video">Video</a></li><li><a href="../">All my work</a></li><li><a href="mailto:ialbool@uci.edu">Email</a></li></ul></footer>
+</main>
+</div>
+<script>
+{const OX='#8a1c2c',INK='#1b1d20',SL='#3f566b',SAFE='#1f6a94',PALE='#eef2f5',MID='#c9d3dc',LINE='#d3d8dd',GRAY='#8b959d';
+const n1=v=>+v.toFixed(1),P=p=>n1(p[0])+','+n1(p[1]),cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,k)=>a+(b-a)*k;
+const sm=k=>{k=cl(k);return k*k*(3-2*k)},seg=(t,a,b)=>sm((t-a)/(b-a)),TAU=Math.PI*2,{sin,cos,PI,abs,hypot,atan2,sqrt,max,min,floor,exp}=Math;
+const poly=(q,z=1)=>'M'+q.map(P).join('L')+(z?'Z':'');
+const T=(x,y,s,o={})=>`<text x="${n1(x)}" y="${n1(y)}" font-size="${o.s||15}" text-anchor="${o.a||'middle'}" style="fill:${o.f||INK}"${o.b?' font-weight="600"':''}${o.i?' font-style="italic"':''}${o.o!=null?` opacity="${n1(o.o*10)/10}"`:''}>${s}</text>`;
+const pa=(d,f='none',s='none',w=1.5,x='')=>`<path d="${d}" fill="${f}" stroke="${s}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" ${x}/>`;
+const ci=(x,y,r,f='#fff',s=INK,w=1.5,x2='')=>`<circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(r)}" fill="${f}" stroke="${s}" stroke-width="${w}" ${x2}/>`;
+const re=(x,y,w,h,f,s='none',sw=1.5,r=0,x2='')=>`<rect x="${n1(x)}" y="${n1(y)}" width="${n1(max(0,w))}" height="${n1(max(0,h))}" rx="${r}" fill="${f}" stroke="${s}" stroke-width="${sw}" ${x2}/>`;
+const G=(tr,s,x='')=>`<g transform="${tr}" ${x}>${s}</g>`;
+const head=(p,a,s=8,f=OX)=>{const q=d=>[p[0]-s*cos(a+d),p[1]-s*sin(a+d)];return pa(`M${P(p)}L${P(q(.42))}L${P([p[0]-s*.68*cos(a),p[1]-s*.68*sin(a)])}L${P(q(-.42))}Z`,f)};
+const limb=(p,q,r1,r2,f='#fff',w=1.6)=>{const a=atan2(q[1]-p[1],q[0]-p[0]),d=max(hypot(q[0]-p[0],q[1]-p[1]),.01),b=Math.acos(cl((r1-r2)/d,-1,1)),z=(c,r,t)=>[c[0]+r*cos(t),c[1]+r*sin(t)];
+ return pa(`M${P(z(p,r1,a+b))}A${n1(r1)},${n1(r1)} 0 1 1 ${P(z(p,r1,a-b))}L${P(z(q,r2,a-b))}A${n1(r2)},${n1(r2)} 0 0 1 ${P(z(q,r2,a+b))}Z`,f,INK,w)};
+const joint=(p,r)=>ci(p[0],p[1],r,SL,INK,1.4)+ci(p[0],p[1],r*.36,'#fff','none');
+const mixc=(a,b,k)=>'#'+[1,3,5].map(i=>Math.round(mix(parseInt(a.substr(i,2),16),parseInt(b.substr(i,2),16),k)).toString(16).padStart(2,'0')).join('');
+const F={};
+/* ---------- drive-by-wire car ---------- */
+const CAR={per:14,init(){this.v=[];this.x=[0];for(let i=0;i<=700;i++){const t=i*.02,v=t<4.4?1:t<6.6?1-seg(t,4.4,6.6):t<8.3?0:seg(t,8.3,10.8);this.v.push(v);this.x.push(this.x[i]+v*150*.02)}this.L=this.x[700]}};
+F.car={H:280,per:14,rest:2,draw(t){if(!CAR.v)CAR.init();const i=min(699,floor(t/.02)),v=CAR.v[i],X=mix(CAR.x[i],CAR.x[i+1],t/.02-i),L=CAR.L,g=212,cx=196;let o='';
+ const acc=(CAR.v[min(700,i+6)]-CAR.v[max(0,i-6)])/.24,brake=cl(-acc*1.7),thr=cl(v>0&&acc>=0?.32+acc*1.2:0)*(v>.01?1:0),st=.45*sin(t*1.25)*v;
+ const rep=(par,W,f)=>{let r='';const off=(X*par)%W;for(let k=-1;k<420/W+1;k++)r+=f(k*W-off,k);return r};
+ // far hills loop with the road because their widths divide the loop length
+ const hw=L*.25/3;o+=rep(.25,hw,x=>pa(`M${n1(x)},${g}C${n1(x+hw*.2)},${g-58} ${n1(x+hw*.38)},${g-66} ${n1(x+hw*.55)},${g-30}S${n1(x+hw*.86)},${g-40} ${n1(x+hw)},${g}Z`,'#eaf0f3'));
+ const tw=L*.6/6;o+=rep(.6,tw,x=>re(x+38,g-30,4,30,'#b7c4cd')+pa(`M${n1(x+40)},${g-78}C${n1(x+62)},${g-78} ${n1(x+66)},${g-30} ${n1(x+40)},${g-26}C${n1(x+14)},${g-30} ${n1(x+18)},${g-78} ${n1(x+40)},${g-78}Z`,'#cfdbe2'));
+ o+=re(0,g,420,30,'#e6eaed')+pa(`M0,${g}H420`,'none',INK,1.4);const dw=L/42;o+=rep(1,dw,x=>re(x,g+13,dw*.5,3.4,'#fff'));
+ // traffic light, met once per loop
+ const stopAt=CAR.x[340]+cx+150,lx=(((stopAt-X)%L)+L+80)%L-80,red=t>2.2&&t<8.1;if(lx<440)o+=re(lx-2,g-128,5,128,SL,INK,1.2)+re(lx-12,g-160,25,50,INK,INK,1,4)+ci(lx+.5,g-147,7.5,red?OX:'#454b51','none')+ci(lx+.5,g-123,7.5,red?'#454b51':'#6fae8a','none')+(red?ci(lx+.5,g-147,12,OX,'none',0,'opacity=".18"'):'');
+ // car
+ const pitch=cl(-acc*3.2,-2.4,4.5),bob=v*.5*sin(t*13);let c='';
+ c+=pa('M-106,-22L-108,-56Q-108,-62 -101,-64L-92,-66L-80,-104Q-77,-112 -68,-112L22,-112Q31,-112 36,-105L62,-70L98,-62Q108,-59 109,-48L110,-24Q110,-18 104,-18H-101Q-106,-18 -106,-22Z','#fff',INK,2.2);
+ c+=pa('M-73,-70L-65,-98Q-63,-103 -58,-103L-20,-103V-70Z','#e8f0f5',INK,1.4)+pa('M-12,-103H20Q26,-103 30,-98L49,-70H-12Z','#e8f0f5',INK,1.4);
+ c+=pa('M-16,-70V-24M-106,-44H109','none',MID,1.2)+re(-9,-60,13,4,SL,'none',0,2)+pa('M96,-56L107,-52L107,-42L96,-44Z','#fff6d8',INK,1.2)+re(-109,-54,6,14,brake>.12?OX:'#c98f98',INK,1.2,1)+(brake>.12?ci(-108,-47,15,OX,'none',0,`opacity="${n1(brake*3)/10}"`):'');
+ c+=re(-34,-124,28,10,SL,INK,1.4,2)+re(-28,-119,16,3,'#a9c6d6');
+ const comp=[-74,-42],W=[38,-66],B=[62,-34],A=[78,-34];
+ c+=pa('M-56,-48C-30,-48 6,-46 30,-60','none',SAFE,2)+pa('M-56,-42C-20,-40 20,-32 56,-34','none',OX,2)+pa('M-56,-36C-20,-28 30,-24 74,-34','none',SL,2);
+ c+=re(-92,-56,36,26,INK,INK,1,3)+re(-88,-52,28,18,'#22303b')+pa('M-84,-43h5l3,-5l4,10l3,-5h6','none','#8fd0ee',1.6);
+ const pul=(a,b,cc,d,col,s,on)=>{if(on<.05)return'';let r='';for(let k=0;k<2;k++){const u=(t*1.1+k*.5+s)%1,q=1-u,z=[0,1].map(m=>q**3*a[m]+3*q*q*u*b[m]+3*q*u*u*cc[m]+u**3*d[m]);r+=ci(z[0],z[1],3.4,col,'#fff',1)}return r};
+ c+=pul([-56,-48],[-30,-48],[6,-46],[30,-60],SAFE,0,abs(st)*3)+pul([-56,-42],[-20,-40],[20,-32],[56,-34],OX,.2,brake)+pul([-56,-36],[-20,-28],[30,-24],[74,-34],SL,.35,thr);
+ c+=G(`translate(${W[0]},${W[1]}) rotate(18) scale(.62,1) rotate(${n1(st*110)})`,ci(0,0,14,'none',INK,3.4)+pa('M-13,0H13M0,0V13','none',INK,2.6)+ci(0,0,3,INK,'none'));
+ const ped=(p,k,col)=>G(`translate(${p[0]},${p[1]}) rotate(${n1(-20+k*24)})`,re(-3,-9,6,17,col,INK,1.2,1.5));c+=ped(B,brake,OX)+ped(A,thr,SL);
+ o+=`<ellipse cx="${cx}" cy="${g+2}" rx="112" ry="5" fill="${INK}" opacity=".18"/>`+G(`translate(${cx},${n1(g+bob)}) rotate(${n1(pitch)} 0 -20)`,c);
+ const wh=x=>{let r=ci(0,0,23,INK,INK,1)+ci(0,0,14.5,'#e9eef1',INK,1.4);for(let k=0;k<5;k++){const a=k*TAU/5;r+=pa(`M0,0L${n1(13*cos(a))},${n1(13*sin(a))}`,'none',SL,3.4)}return G(`translate(${cx+x},${g-22}) rotate(${n1(X/23*57.3%360)})`,r+ci(0,0,3.6,INK,'none'))};o+=wh(-66)+wh(68);
+ const ga=(x,s,k,col,two)=>T(x,266,s,{a:'start',s:14})+re(x+[62,50,60][two],257,60,8,'#e6eaed')+(two===0?re(x+92+min(0,k*30*2),257,abs(k)*60,8,col):re(x+[62,50,60][two],257,60*k,8,col));
+ return o+ga(8,'steering',st,SAFE,0)+ga(158,'brake',brake,OX,1)+ga(292,'throttle',thr,SL,2)}};
+
+const TL=[];
+const FIG=[...document.querySelectorAll('svg[data-fig]')].map(s=>{const f=F[s.dataset.fig];s.setAttribute('viewBox',`0 0 420 ${f.H}`);const g=document.createElementNS('http://www.w3.org/2000/svg','g');s.append(g);if(f.mount)f.mount(g);
+ const show=t=>{const r=f.draw(t);if(r!==undefined)g.innerHTML=r};show(f.rest);return{s,f,show,on:false}}).concat(TL);
+window.seekOnly=(k,t)=>{window.held=1;FIG.forEach(q=>{if(k.includes(q.s.dataset.fig))q.show(t%q.f.per)})};
+window.seek=t=>{window.held=1;FIG.forEach(q=>q.show(t%q.f.per))};window.tl=(k,t)=>{window.held=1;TL.forEach(q=>{if(q.s.dataset.tl===k)q.show(t)})};
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const io=new IntersectionObserver(e=>e.forEach(x=>{const q=FIG.find(z=>z.s===x.target);q.on=x.isIntersecting}),{rootMargin:'40px'});FIG.forEach(q=>io.observe(q.s));
+ let last=0,clock=0,prev=0,play=true;const b=document.getElementById('motion');if(b){b.hidden=false;b.onclick=()=>{play=!play;b.textContent=play?'Pause the figures':'Play the figures';b.setAttribute('aria-pressed',String(!play))}}
+ const loop=n=>{requestAnimationFrame(loop);const d=min(.1,(n-prev)/1000);prev=n;if(window.held||!play)return;clock+=d;if(n-last<30)return;last=n;FIG.forEach(q=>{if(q.on)q.show(clock%q.f.per)})};requestAnimationFrame(loop)}
+}
+/* when this page is shown inside another site, open outside links in a new tab */
+if(window.top!==window.self)document.querySelectorAll('a[href^="http"],a[href$=".pdf"]').forEach(a=>{a.target='_blank';a.rel='noopener'});
+</script>
+</body>
+</html>
