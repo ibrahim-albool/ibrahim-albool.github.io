@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Factory control cards | Ibrahim Albool</title>
+<meta name="description" content="Electronics for a plastic injection machine, a wood sanding machine and a pump alarm.">
+<link rel="canonical" href="https://ibrahim-albool.github.io/factory-control-cards/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%238a1c2c'/%3E%3Cpath d='M6 22C11 22 11 8 16 8s5 14 10 14' fill='none' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta property="og:title" content="Control cards for factory machines">
+<meta property="og:description" content="Electronics for a plastic injection machine, a wood sanding machine and a pump alarm.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://ibrahim-albool.github.io/factory-control-cards/">
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;overflow-wrap:break-word}
+h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+svg{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+cite{font-style:normal}
+.skip{position:absolute;left:-999px;top:0;background:#fff;color:#000;padding:12px;z-index:9}
+.skip:focus{left:8px;top:8px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+:root{--ox:#8a1c2c;--focus:#8a1c2c}
+body{background:#fff;color:#111;font:18px/1.55 "STIX Two Text","STIX Two","Times New Roman",Times,serif;font-kerning:normal;text-rendering:optimizeLegibility}
+.page{max-width:1280px;margin:0 auto}
+.side{position:fixed;top:0;bottom:0;width:296px;padding:48px 32px 24px 40px;overflow-y:auto;border-right:1px solid #111}
+.side .name{font-size:34px;line-height:1.12;font-weight:600;letter-spacing:-.005em}
+.side .name a{text-decoration:none;display:inline-block;min-height:44px}
+.role{margin-top:14px;font-size:17px;line-height:1.45}
+.side nav{margin-top:22px;border-top:1px solid #bbb;padding-top:8px}
+.side .links{margin-top:8px;border-top:1px solid #bbb;padding-top:8px}
+.side li a,.more{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+.side nav a{text-decoration:none}.side nav a:hover{text-decoration:underline}
+a{color:var(--ox)}
+.side .name a,.side nav a{color:#111}
+.side .links{display:flex;flex-direction:column;align-items:flex-start}
+main{margin-left:296px;padding:48px 48px 0 56px}
+h1{font-size:clamp(30px,3.1vw,38px);line-height:1.2;font-weight:500;max-width:22em;letter-spacing:-.005em;text-wrap:balance}
+.support{margin-top:14px;max-width:62ch}
+.tall{margin:32px 0 8px;max-width:880px}
+.tall svg{width:100%;height:auto}
+.tall .fn{display:none}
+svg text{font-family:"STIX Two Text","Times New Roman",serif;fill:#111}
+figcaption{font-size:15px;line-height:1.45;color:#333}
+.sub+.sub{margin-top:36px}
+.sub p{margin-top:10px;font-size:16px;line-height:1.4;text-align:center;text-wrap:balance}
+.tall figcaption{margin-top:24px;max-width:70ch}
+section{margin-top:56px;scroll-margin-top:24px}
+h2{font-size:26px;font-weight:600;line-height:1.25;border-bottom:1px solid #111;padding-bottom:6px;margin-bottom:20px}
+h3{font-size:19px;font-weight:700;line-height:1.35;margin-bottom:4px}
+.entry{display:grid;grid-template-columns:minmax(0,1fr) 252px;gap:16px 36px;margin-bottom:28px}
+.entry p+p,.entry p{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.entry p+p{text-indent:1.5em}
+.entry p:has(.more){text-indent:0;text-align:left}
+.paper{margin-bottom:64px}
+.paper>p{max-width:70ch}.paper>p+p{margin-top:.4em}.lk{margin-top:0}
+.paper figure{margin-top:14px}
+.lk{display:flex;flex-wrap:wrap;column-gap:24px}
+.facts{margin:14px 0 4px;max-width:860px;border-top:1px solid #ccc}
+.facts div{display:grid;grid-template-columns:150px minmax(0,1fr);column-gap:24px;padding:9px 0;border-bottom:1px solid #ccc}
+.facts dt{font-weight:600}.facts dd{margin:0;max-width:66ch}
+.bench{border-collapse:collapse;width:100%;margin:16px 0 14px;font-size:17px;line-height:1.4;border-top:1.5px solid #111;border-bottom:1.5px solid #111}
+.bench th{text-align:left;font-weight:600;border-bottom:1px solid #111;padding:7px 16px 7px 0}
+.bench td{padding:7px 16px 7px 0;vertical-align:top}.bench tr>*:last-child{padding-right:0}
+.bench .c2{white-space:nowrap}
+.res{margin-top:.5em}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}
+.duo .sub+.sub{margin-top:0}
+.an{width:100%;height:auto;aspect-ratio:420/300}.bots .an{aspect-ratio:420/280}
+.paper figcaption{margin-top:14px;color:#555}
+.bots{row-gap:44px}.bots h3{margin-top:12px}
+#motion{font:inherit;font-size:16px;color:var(--ox);background:none;border:0;border-bottom:1px solid;padding:0;margin:0 0 24px;min-height:44px;cursor:pointer}
+.margin svg{width:100%;height:auto;max-width:320px}
+.margin svg text{font-size:17px}.margin svg text.num{font-size:24px}
+.margin figcaption{margin-top:6px}
+.pubs li,.jobs li{max-width:70ch}
+.entry.bot p{text-indent:0}
+.bot .margin svg{max-width:200px}
+.pubs li{margin-bottom:12px;padding-left:2em;text-indent:-2em}
+.ttl a{padding:13px 0}
+.ttl cite{font-style:italic}.ttl a{font-style:italic}
+.jobs li{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;margin-bottom:14px}
+.jobs h3{margin:0;grid-column:1}.jobs .role{grid-column:1;margin:0;font-size:18px;font-style:italic}
+.jobs .yr{grid-column:2;grid-row:1;font-variant-numeric:tabular-nums}
+footer{margin-top:56px;border-top:1px solid #111;padding:20px 0 48px}
+footer h2{border:0;margin:0}
+footer ul{display:flex;flex-wrap:wrap;column-gap:24px}
+footer a{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+@media (max-width:1179px){
+ .entry{grid-template-columns:minmax(0,1fr)}
+ .tall .fw{display:none}.tall .fn{display:block;max-width:500px;margin:0 auto}
+}
+@media (max-width:860px){
+ .side{position:static;width:auto;border:0;padding:16px 20px 0;overflow:visible}
+ .side .name{font-size:28px}
+ .role{margin-top:4px;font-size:16px}
+ .side nav{margin-top:8px;padding-top:0;border-top:1px solid #111;border-bottom:1px solid #111}
+ .side nav ul{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;column-gap:4px;font-size:16px}
+ .side .links{flex-direction:row;flex-wrap:wrap;column-gap:4px;justify-content:space-between;font-size:16px;border:0;padding:0;margin-top:4px}
+ main{margin:0;padding:12px 20px 0}
+ h1{font-size:28px}
+ .entry p+p,.entry p{text-align:left}
+ .duo{grid-template-columns:minmax(0,1fr)}
+ .facts div{grid-template-columns:minmax(0,1fr);row-gap:2px}
+ .bench,.bench tbody{display:block}.bench thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .bench tr{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;padding:9px 0;border-bottom:1px solid #ccc}.bench tr:last-child{border:0}
+ .bench td{padding:0}.bench .c0{font-weight:600;order:1}.bench .c2{order:2;color:var(--ox);font-weight:600}.bench .c1{order:3;grid-column:1/-1;color:#444}.bench .c3{order:4;grid-column:1/-1}
+ .an{width:calc(100% + 24px);max-width:none;margin-left:-12px}
+}
+
+@media (min-width:861px) and (max-height:840px) and (pointer:fine){.side{padding-top:30px;padding-bottom:12px}.side .name{font-size:30px}.side .name a{min-height:0}.role{margin-top:10px;font-size:16px;line-height:1.4}.side nav{margin-top:14px;padding-top:6px}.side .links{margin-top:6px;padding-top:6px}.side li a{min-height:29px}}
+
+video,img{display:block;width:100%;height:auto}
+main p{max-width:68ch}main p+p{margin-top:.7em}
+.top{display:flex;flex-wrap:wrap;column-gap:28px;margin-top:10px}
+.grid{display:grid;gap:24px 32px;margin:24px 0 0;max-width:880px}.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.wide{margin:24px 0 0;max-width:880px}
+.grid figcaption,.wide figcaption{margin-top:8px;max-width:70ch}
+.wide svg,.grid svg{width:100%;height:auto}
+h3{margin-top:32px}h2+h3{margin-top:0}
+.steps{list-style:none;margin-top:28px;max-width:860px;border-top:1px solid #ccc}
+.steps li{display:grid;grid-template-columns:200px minmax(0,1fr);column-gap:24px;padding:10px 0;border-bottom:1px solid #ccc}
+.steps b{font-weight:600}
+.cred li{max-width:68ch;margin-top:14px}
+#motion{margin:12px 0 0}
+@media (max-width:860px){.side nav ul{grid-template-columns:repeat(3,auto)}.top{display:none}.steps li{grid-template-columns:minmax(0,1fr)}.grid{gap:20px 16px}}
+.vid{display:block;width:100%;aspect-ratio:16/9;border:1px solid #c9d3dc;background:#111}.anim{max-width:600px}.ph{display:none!important}.mid{align-items:center}
+@media (max-width:620px){.dk{display:none!important}.ph{display:block!important}.c2.st{grid-template-columns:minmax(0,1fr)}}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="page">
+<header class="side">
+<p class="name"><a href="../">Ibrahim Albool</a></p>
+<p class="role">Factory control cards. Electronics and embedded software.</p>
+<nav aria-label="Sections"><ul><li><a href="#injection">Injection machine</a></li><li><a href="#sanding">Sanding machine</a></li><li><a href="#pump">Pump alarm</a></li></ul></nav>
+<ul class="links"><li><a href="../">All my work</a></li></ul>
+</header>
+<main id="main">
+<h1>Control cards for factory machines</h1>
+<p class="support">Electronics I designed for machines in the field. Two of the projects run factory machines and one sends a text message when a pump stops. The hard part is electrical noise and power faults, so the machine cards keep their own power separate from the machine.</p>
+<section id="injection"><h2>Plastic injection machine</h2>
+<dl class="facts"><div><dt>What it does</dt><dd>The card extends an Arduino Mega so it can work inside the machine. It drives five servo valves and reads two position sensors.</dd></div><div><dt>Link to the machine</dt><dd>It talks to the main controller, a Delta PLC, over Modbus.</dd></div><div><dt>Protection</dt><dd>The power of the Arduino is separated from the power of the machine.</dd></div><div><dt>In use</dt><dd>Installed in a working machine in January 2017.</dd></div></dl>
+<div class="grid c2 st"><figure class=""><img src="injection-machine-card.jpg" width="1000" height="760" alt="A circuit board with lit lights and an Arduino Mega above it, mounted inside a machine cabinet." loading="lazy"><figcaption>The card inside the machine, with the Arduino above it.</figcaption></figure><figure class=""><img src="injection-machine-plc.jpg" width="1000" height="760" alt="A row of Delta PLC modules in the same cabinet." loading="lazy"><figcaption>The Delta PLC that the card talks to.</figcaption></figure></div>
+</section>
+<section id="sanding"><h2>Wood sanding machine</h2>
+<dl class="facts"><div><dt>Input card</dt><dd>It reads 46 sensors that measure the width of the wood while it moves.</dd></div><div><dt>Output card</dt><dd>It switches 46 air valves in real time.</dd></div><div><dt>Link to the machine</dt><dd>Both cards use a CAN bus, a network made for noisy places such as cars and factories.</dd></div><div><dt>Protection</dt><dd>Inputs, outputs and the microcontroller each have separate power.</dd></div><div><dt>Design files</dt><dd>The schematics, the board layout and the software are all <a href="https://github.com/ibrahim-albool/can-robust-industrial-card">on GitHub</a>.</dd></div></dl>
+<figure class="wide"><img src="sanding-machine-card.jpg" width="1400" height="437" alt="A long green circuit board with lit lights." loading="lazy"><figcaption>The card with power on. Both cards use the same board with different parts mounted.</figcaption></figure>
+</section>
+<section id="pump"><h2>Pump alarm</h2>
+<dl class="facts"><div><dt>What it does</dt><dd>It sends a text message when a pump is switched off or loses power. It runs on a battery, so it still works in a power cut.</dd></div><div><dt>How</dt><dd>An Arduino Nano watches the pump and a GSM module sends the message. The software filters the signal so that noise does not cause false alarms.</dd></div><div><dt>Code</dt><dd><a href="https://github.com/ibrahim-albool/gsm-arduino-card">On GitHub</a>.</dd></div></dl>
+</section>
+<footer><ul><li><a href="../">All my work</a></li><li><a href="mailto:ialbool@uci.edu">Email</a></li></ul></footer>
+</main>
+</div>
+<script>
+
+/* when this page is shown inside another site, open outside links in a new tab */
+if(window.top!==window.self)document.querySelectorAll('a[href^="http"],a[href$=".pdf"]').forEach(a=>{a.target='_blank';a.rel='noopener'});
+</script>
+</body>
+</html>
